@@ -1,0 +1,9 @@
+[package]
+name = "koopman-core"
+version = "1.0.0"
+edition = "2021"
+description = "Zero-dependency Rust Infinite-Dimensional Koopman Operator EDMD Linearization & Lasry-Lions Coupled HJB/Fokker-Planck Mean-Field Nash Games for 10,000-Agent Latent Swarms"
+license = "MIT"
+
+[lib]
+path = "src/lib.rs"

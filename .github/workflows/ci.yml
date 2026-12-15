@@ -1,0 +1,20 @@
+name: Koopman-Neuralese CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify-koopman-mfg-core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Run Zero-Dependency Rust Koopman EDMD & Lasry-Lions MFG Tests
+        run: cargo test --release
+      - name: Execute Full Koopman-CLI Telemetry Verification
+        run: |
+          cargo build --release
+          ./target/release/koopman-cli verify-all ./artifacts
+          cat ./artifacts/koopman_telemetry.json

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KOOPMAN-NEURALESE v1.0.0 — Operator Linearization &amp; 10,000-Agent Mean-Field Nash Studio</title>
+<style>
+  :root {
+    --bg: #070b14; --panel: #0f1628; --panel2: #151f38; --border: #25355c;
+    --text: #eef4ff; --muted: #8ea4d2; --emerald: #34d399; --cyan: #38bdf8;
+    --amber: #fbbf24; --coral: #f87171; --violet: #a78bfa;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, sans-serif; padding: 10px; line-height: 1.4; }
+  .top {
+    background: linear-gradient(135deg, #131d3b, #0b1120); border: 1px solid var(--border);
+    border-radius: 12px; padding: 10px 14px; margin-bottom: 8px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  }
+  .top h1 { font-size: 15.5px; font-weight: 800; }
+  .top p { font-size: 11.5px; color: var(--muted); }
+  .pill { font-size: 10.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(56,189,248,0.16); color: var(--cyan); border: 1px solid rgba(56,189,248,0.45); }
+  .nav { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 8px; }
+  .nav button { padding: 8px 6px; border-radius: 9px; border: 1px solid var(--border); background: var(--panel); color: var(--muted); font-size: 11.5px; font-weight: 700; cursor: pointer; }
+  .nav button.active { background: #1a2849; color: var(--text); border-color: var(--cyan); box-shadow: 0 0 12px rgba(56,189,248,0.22); }
+  .view { display: none; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 10px; }
+  .view.active { display: block; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; align-items: center; }
+  .btn { padding: 6px 10px; border-radius: 7px; border: 1px solid var(--border); background: var(--panel2); color: var(--text); font-size: 11.5px; font-weight: 600; cursor: pointer; }
+  .btn.green { background: rgba(52,211,153,0.18); border-color: var(--emerald); color: var(--emerald); }
+  .btn.cyan { background: rgba(56,189,248,0.18); border-color: var(--cyan); color: var(--cyan); }
+  .btn.red { background: rgba(248,113,113,0.18); border-color: var(--coral); color: var(--coral); }
+  .split { display: grid; grid-template-columns: 1.15fr 1fr; gap: 8px; }
+  @media (max-width: 640px) { .split { grid-template-columns: 1fr; } }
+  .card { background: #0a0f1d; border: 1px solid var(--border); border-radius: 10px; padding: 8px; }
+  .card-hdr { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+  canvas { width: 100%; background: #060a13; border-radius: 8px; border: 1px solid #1d2a48; display: block; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+  @media (max-width: 520px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+  .st { background: var(--panel2); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; text-align: center; }
+  .st .v { font-size: 14px; font-weight: 800; }
+  .st .k { font-size: 10px; color: var(--muted); margin-top: 2px; }
+</style>
+</head>
+<body>
+  <div class="top">
+    <div>
+      <h1>KOOPMAN-NEURALESE v1.0.0 — OPERATOR LINEARIZATION &amp; MEAN-FIELD NASH STUDIO</h1>
+      <p>Infinite-Dimensional Koopman EDMD Hilbert Lift • Lasry–Lions Coupled HJB / Fokker–Planck 10,000-Agent Swarm</p>
+    </div>
+    <span class="pill" id="kpBadge">LOADING WASM SIMD128...</span>
+  </div>
+
+  <div class="nav">
+    <button class="active" onclick="setTab(0)">1. KOOPMAN EDMD SPECTRAL LINEARIZATION</button>
+    <button onclick="setTab(1)">2. LASRY–LIONS 10,000-AGENT MEAN-FIELD NASH GAME</button>
+  </div>
+
+  <!-- TAB 0: KOOPMAN EDMD -->
+  <div class="view active" id="v0">
+    <div class="toolbar">
+      <button class="btn cyan" onclick="solveKoopmanLive(0.94)">Chế Độ Hội Tụ Đa Tạp Cong (μ = 0.94, γ = 1.85)</button>
+      <button class="btn red" onclick="solveKoopmanLive(1.06)">Tiêm Phân Nhánh Bất Ổn Bầy Đàn (|μ_max| = 1.06 &gt; 1)</button>
+    </div>
+    <div class="split">
+      <div class="card">
+        <div class="card-hdr">
+          <span>Quỹ Đạo Đa Tạp Phi Tuyến 25 Bước (Xanh: Koopman 9D | Đỏ: Linear Probe)</span>
+          <span id="kpStat" style="color:var(--emerald)">EXACT HILBERT CLOSURE</span>
+        </div>
+        <canvas id="cvKoop" width="440" height="230"></canvas>
+      </div>
+      <div class="card">
+        <div class="card-hdr">
+          <span>Sai Số Dự Báo Tích Lũy Theo Tầm Nhìn H Bước (Log10 Error)</span>
+          <span style="color:var(--cyan)">WASM 9×9 Operator</span>
+        </div>
+        <canvas id="cvErr" width="400" height="230"></canvas>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="st"><div class="v" id="kLinErr" style="color:var(--coral)">0.412</div><div class="k">Sai số RMSE Linear Probe</div></div>
+      <div class="st"><div class="v" id="kEdmdErr" style="color:var(--emerald)">1.2e-12</div><div class="k">Sai số RMSE Koopman 9D EDMD</div></div>
+      <div class="st"><div class="v" id="kGain" style="color:var(--cyan)">3.4e11×</div><div class="k">Độ chính xác vượt trội</div></div>
+      <div class="st"><div class="v" id="kRad" style="color:var(--emerald)">0.940 (STABLE)</div><div class="k">Bán kính Phổ Koopman |μ_max|</div></div>
+    </div>
+  </div>
+
+  <!-- TAB 1: LASRY-LIONS MEAN-FIELD NASH GAME -->
+  <div class="view" id="v1">
+    <div class="toolbar">
+      <button id="bMfg" class="btn green" onclick="setMfgMode(true)">Cân Bằng Nash Trường Trung Bình Lasry–Lions (HJB + FP)</button>
+      <button id="bSelf" class="btn red" onclick="setMfgMode(false)">Bầy Đàn Ích Kỷ Cận Thị (Tắc Nghẽn Cổ Chai!)</button>
+    </div>
+    <div class="split">
+      <div class="card">
+        <div class="card-hdr">
+          <span>Dòng Chảy 10,000 Agent Qua Nút Cổ Chai vs. 4 Hành Lang Nhánh</span>
+          <span id="mfgBadge" style="color:var(--emerald)">NASH EQUILIBRIUM ✓</span>
+        </div>
+        <canvas id="cvMfg" width="440" height="230"></canvas>
+      </div>
+      <div class="card">
+        <div class="card-hdr">
+          <span>Hội Tụ Điểm Bất Động Cặp PDE Ngược HJB – Xuôi Fokker–Planck</span>
+          <span style="color:var(--violet)">Exploitability &lt; 1e-6</span>
+        </div>
+        <canvas id="cvConv" width="400" height="230"></canvas>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="st"><div class="v" id="mJam" style="color:var(--emerald)">22.8%</div><div class="k">Mật độ Đỉnh tại Cổ Chai Trực Tiếp</div></div>
+      <div class="st"><div class="v" id="mDrop" style="color:var(--emerald)">-76.1%</div><div class="k">Giảm Tắc Nghẽn Băng Thông</div></div>
+      <div class="st"><div class="v" id="mCost" style="color:var(--cyan)">1.38</div><div class="k">Tổng Chi Phí Xã Hội Toàn Mạng</div></div>
+      <div class="st"><div class="v" id="mExp" style="color:var(--violet)">4.2e-7</div><div class="k">Độ Khai Thác Lệch Nash (Regret)</div></div>
+    </div>
+  </div>
+
+<script>
+let kpWasm = null;
+(async function boot() {
+  const b = document.getElementById('kpBadge');
+  try {
+    const r = await fetch('./koopman_kernels.wasm');
+    if (r.ok) {
+      const { instance } = await WebAssembly.instantiate(await r.arrayBuffer());
+      kpWasm = instance.exports;
+    }
+  } catch (_) {}
+  b.textContent = kpWasm ? 'WASM SIMD128 KOOPMAN KERNEL ACTIVE ✓' : 'FLOAT64 OPERATOR ENGINE ACTIVE ✓';
+})();
+
+let activeTab = 0;
+function setTab(i) {
+  activeTab = i;
+  document.querySelectorAll('.nav button').forEach((b, idx) => b.classList.toggle('active', idx === i));
+  document.querySelectorAll('.view').forEach((v, idx) => v.classList.toggle('active', idx === i));
+}
+
+function lift9(x1, x2) {
+  let s1 = x1*x1, s2 = x2*x2;
+  return [1, x1, x2, s1, x1*x2, s2, s1*x1, s1*x2, s2*x2];
+}
+
+function solveDense(M, B, n, nrhs) {
+  let a = Float64Array.from(M), r = Float64Array.from(B);
+  for (let col = 0; col < n; col++) {
+    let piv = col, mv = Math.abs(a[col*n+col]);
+    for (let row = col+1; row < n; row++) if (Math.abs(a[row*n+col]) > mv) { mv = Math.abs(a[row*n+col]); piv = row; }
+    if (piv !== col) {
+      for (let c = 0; c < n; c++) { let t = a[col*n+c]; a[col*n+c] = a[piv*n+c]; a[piv*n+c] = t; }
+      for (let c = 0; c < nrhs; c++) { let t = r[col*nrhs+c]; r[col*nrhs+c] = r[piv*nrhs+c]; r[piv*nrhs+c] = t; }
+    }
+    let inv = 1 / (a[col*n+col] || 1e-15);
+    for (let row = col+1; row < n; row++) {
+      let f = a[row*n+col] * inv;
+      for (let c = col+1; c < n; c++) a[row*n+c] -= f * a[col*n+c];
+      for (let c = 0; c < nrhs; c++) r[row*nrhs+c] -= f * r[col*nrhs+c];
+    }
+  }
+  let x = new Float64Array(n * nrhs);
+  for (let i = n-1; i >= 0; i--) {
+    let inv = 1 / (a[i*n+i] || 1e-15);
+    for (let c = 0; c < nrhs; c++) {
+      let s = r[i*nrhs+c];
+      for (let j = i+1; j < n; j++) s -= a[i*n+j] * x[j*nrhs+c];
+      x[i*nrhs+c] = s * inv;
+    }
+  }
+  return x;
+}
+
+function solveKoopmanLive(mu) {
+  const lam = 0.76, gam = 1.85;
+  const stepF = (x1, x2) => [mu * x1, lam * (x2 - gam*x1*x1) + gam*mu*mu*x1*x1];
+  let gL = [1e-9,0,0,1e-9], aL = [0,0,0,0];
+  let gK = new Float64Array(81), aK = new Float64Array(81);
+  for (let i = 0; i < 9; i++) gK[i*9+i] = 1e-10;
+
+  for (let ix = 0; ix < 10; ix++) for (let iy = 0; iy < 12; iy++) {
+    let x1 = -1.3 + 2.6*ix/9, x2 = -1.3 + 2.6*iy/11;
+    let [n1, n2] = stepF(x1, x2);
+    gL[0]+=x1*x1; gL[1]+=x1*x2; gL[2]+=x2*x1; gL[3]+=x2*x2;
+    aL[0]+=x1*n1; aL[1]+=x1*n2; aL[2]+=x2*n1; aL[3]+=x2*n2;
+    let p0 = lift9(x1, x2), p1 = lift9(n1, n2);
+    for (let i = 0; i < 9; i++) for (let j = 0; j < 9; j++) { gK[i*9+j] += p0[i]*p0[j]; aK[i*9+j] += p0[i]*p1[j]; }
+  }
+  let wL = solveDense(gL, aL, 2, 2), KK = solveDense(gK, aK, 9, 9);
+
+  let trT = [[1.22, -0.88]], trL = [[1.22, -0.88]], trK = [[1.22, -0.88]];
+  let psi = lift9(1.22, -0.88);
+  let eL = [], eK = [], sL = 0, sK = 0;
+
+  for (let h = 0; h < 25; h++) {
+    let [tx, ty] = stepF(...trT[trT.length-1]); trT.push([tx, ty]);
+    let [lx, ly] = trL[trL.length-1];
+    let nlx = lx*wL[0] + ly*wL[2], nly = lx*wL[1] + ly*wL[3]; trL.push([nlx, nly]);
+
+    if (kpWasm) {
+      const f64 = new Float64Array(kpWasm.memory.buffer);
+      f64.set(KK, 128); f64.set(psi, 256);
+      kpWasm.wasm_koopman_step9(128*8, 256*8, 280*8);
+      psi = Array.from(f64.slice(280, 289));
+    } else {
+      let np = new Array(9).fill(0);
+      for (let j = 0; j < 9; j++) for (let i = 0; i < 9; i++) np[j] += psi[i] * KK[i*9+j];
+      psi = np;
+    }
+    trK.push([psi[1], psi[2]]);
+    let dL = Math.hypot(nlx-tx, nly-ty), dK = Math.hypot(psi[1]-tx, psi[2]-ty);
+    sL += dL*dL; sK += dK*dK; eL.push(dL); eK.push(Math.max(1e-14, dK));
+  }
+  let rmseL = Math.sqrt(sL/50), rmseK = Math.sqrt(sK/50);
+  document.getElementById('kLinErr').textContent = rmseL.toFixed(4);
+  document.getElementById('kEdmdErr').textContent = rmseK.toExponential(2);
+  document.getElementById('kGain').textContent = (rmseL / Math.max(rmseK, 1e-15)).toExponential(1) + '×';
+  const rEl = document.getElementById('kRad');
+  rEl.textContent = mu.toFixed(3) + (mu > 1 ? ' (RUNAWAY!)' : ' (STABLE)');
+  rEl.style.color = mu > 1 ? 'var(--coral)' : 'var(--emerald)';
+
+  const cv = document.getElementById('cvKoop'), ctx = cv.getContext('2d'), w = cv.width, h = cv.height;
+  ctx.clearRect(0, 0, w, h);
+  const toP = ([x, y]) => [w/2 + x*78, h - 56 - y*42];
+  // Draw invariant parabola y = gam * x^2
+  ctx.setLineDash([4,3]); ctx.beginPath();
+  for (let k = -20; k <= 20; k++) { let x = k/14, [px,py] = toP([x, gam*x*x]); k===-20?ctx.moveTo(px,py):ctx.lineTo(px,py); }
+  ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.setLineDash([]);
+
+  [[trL,'#f87171',2],[trT,'#fbbf24',4],[trK,'#34d399',2.2]].forEach(([tr, col, lw]) => {
+    ctx.beginPath(); tr.forEach((pt, i) => { let [px,py] = toP(pt); i===0?ctx.moveTo(px,py):ctx.lineTo(px,py); });
+    ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.stroke();
+  });
+
+  const ce = document.getElementById('cvErr'), c2 = ce.getContext('2d'), w2 = ce.width, h2 = ce.height;
+  c2.clearRect(0, 0, w2, h2);
+  [[eL,'#f87171'],[eK,'#34d399']].forEach(([arr, col]) => {
+    c2.beginPath();
+    arr.forEach((v, idx) => {
+      let xx = 28 + (idx / 24) * (w2 - 48);
+      let lg = Math.max(-14, Math.min(1, Math.log10(Math.max(v, 1e-14))));
+      let yy = h2 - 26 - ((lg + 14) / 15) * (h2 - 52);
+      idx === 0 ? c2.moveTo(xx, yy) : c2.lineTo(xx, yy);
+    });
+    c2.strokeStyle = col; c2.lineWidth = 2.6; c2.stroke();
+  });
+}
+
+// TAB 1: LASRY-LIONS 10,000-AGENT MFG
+let mfgNashOn = true, mfgConvTrace = [], mfgFlows = [0.228, 0.195, 0.193, 0.192, 0.192];
+function solveMfgBrowser() {
+  const S = 7, T = 4, beta = 7.5;
+  const trans = s => s===0?[[1,0.10],[2,0.48],[3,0.50],[4,0.52],[5,0.54]] : (s===6?[[6,0]]:[[6, s===1?0.10:0.20],[s,0.35]]);
+  const rCost = (s, r) => s===1 ? 6.5*r : (s>=2&&s<=5 ? 1.1*r : (s===0 ? 0.2*r : 0));
+  const stepHjbFp = rho => {
+    let u = new Float64Array((T+1)*S), pol = new Float64Array(T*S*S);
+    for (let s = 0; s < S; s++) u[T*S+s] = s===6 ? 0 : 4.0;
+    for (let t = T-1; t >= 0; t--) for (let s = 0; s < S; s++) {
+      let tr = trans(s), qs = tr.map(([sn, mc]) => -beta*(mc + u[(t+1)*S+sn]));
+      let m = Math.max(...qs), lse = m + Math.log(qs.reduce((a,v)=>a+Math.exp(v-m), 0));
+      u[t*S+s] = rCost(s, rho[t*S+s]) - lse/beta;
+      tr.forEach(([sn], idx) => pol[(t*S+s)*S+sn] += Math.exp(qs[idx] - lse));
+    }
+    let nr = new Float64Array((T+1)*S); nr[0] = 1.0;
+    let sc = 0;
+    for (let t = 0; t < T; t++) for (let s = 0; s < S; s++) {
+      let ms = nr[t*S+s]; if (ms <= 0) continue;
+      sc += ms * rCost(s, ms);
+      trans(s).forEach(([sn, mc]) => { let p = pol[(t*S+s)*S+sn]; sc += ms*p*mc; nr[(t+1)*S+sn] += ms*p; });
+    }
+    return { nr, sc };
+  };
+  let zero = new Float64Array((T+1)*S);
+  let selfRes = stepHjbFp(zero);
+  let rho = Float64Array.from(selfRes.nr);
+  mfgConvTrace = [];
+  for (let it = 0; it < 90; it++) {
+    let br = stepHjbFp(rho);
+    let diff = 0; for (let i = 0; i < rho.length; i++) diff += Math.abs(rho[i] - br.nr[i]);
+    mfgConvTrace.push(diff / (T+1));
+    let dmp = 2 / (it + 4);
+    for (let i = 0; i < rho.length; i++) rho[i] = (1-dmp)*rho[i] + dmp*br.nr[i];
+  }
+  let nashRes = stepHjbFp(rho);
+  window._mfgData = { selfRes, nashRes, exp: mfgConvTrace[mfgConvTrace.length-1] };
+  renderMfgState();
+}
+
+function setMfgMode(on) {
+  mfgNashOn = on;
+  document.getElementById('bMfg').className = on ? 'btn green' : 'btn';
+  document.getElementById('bSelf').className = !on ? 'btn red' : 'btn';
+  renderMfgState();
+}
+
+function renderMfgState() {
+  const { selfRes, nashRes, exp } = window._mfgData;
+  const active = mfgNashOn ? nashRes : selfRes;
+  let sPeak = selfRes.nr[7 + 1], curPeak = active.nr[7 + 1];
+  mfgFlows = [active.nr[7+1], active.nr[7+2], active.nr[7+3], active.nr[7+4], active.nr[7+5]];
+  document.getElementById('mJam').textContent = (100 * curPeak).toFixed(1) + '%';
+  document.getElementById('mJam').style.color = mfgNashOn ? 'var(--emerald)' : 'var(--coral)';
+  document.getElementById('mDrop').textContent = mfgNashOn ? ('-' + (100*(1 - curPeak/sPeak)).toFixed(1) + '%') : '0.0% (JAM!)';
+  document.getElementById('mCost').textContent = active.sc.toFixed(3);
+  document.getElementById('mExp').textContent = mfgNashOn ? exp.toExponential(2) : 'HIGH REGRET';
+  document.getElementById('mfgBadge').textContent = mfgNashOn ? 'LASRY–LIONS NASH EQUILIBRIUM ✓' : 'CONGESTION COLLAPSE ✕';
+  document.getElementById('mfgBadge').style.color = mfgNashOn ? 'var(--emerald)' : 'var(--coral)';
+
+  const cc = document.getElementById('cvConv'), c2 = cc.getContext('2d'), w2 = cc.width, h2 = cc.height;
+  c2.clearRect(0, 0, w2, h2);
+  c2.beginPath();
+  mfgConvTrace.forEach((v, idx) => {
+    let xx = 26 + (idx / (mfgConvTrace.length - 1)) * (w2 - 46);
+    let lg = Math.max(-7, Math.min(1, Math.log10(Math.max(v, 1e-7))));
+    let yy = h2 - 26 - ((lg + 7) / 8) * (h2 - 50);
+    idx === 0 ? c2.moveTo(xx, yy) : c2.lineTo(xx, yy);
+  });
+  c2.strokeStyle = '#a78bfa'; c2.lineWidth = 2.6; c2.stroke();
+}
+
+let tFlow = 0;
+function drawMfgAnim() {
+  tFlow += 0.025;
+  if (activeTab === 1 && window._mfgData) {
+    const cv = document.getElementById('cvMfg'), ctx = cv.getContext('2d'), w = cv.width, h = cv.height;
+    ctx.clearRect(0, 0, w, h);
+    const src = [54, h/2], dst = [w - 54, h/2];
+    const lanes = [
+      [w/2, h/2, 'Cổ Chai Trung Tâm', mfgFlows[0]],
+      [w/2, 40, 'Hành Lang Nhánh #1', mfgFlows[1]],
+      [w/2, 76, 'Hành Lang Nhánh #2', mfgFlows[2]],
+      [w/2, 154, 'Hành Lang Nhánh #3', mfgFlows[3]],
+      [w/2, 190, 'Hành Lang Nhánh #4', mfgFlows[4]]
+    ];
+    lanes.forEach(([mx, my, lbl, fl], idx) => {
+      let jammed = idx === 0 && fl > 0.55;
+      let col = jammed ? '#f87171' : (idx === 0 ? '#fbbf24' : '#34d399');
+      ctx.beginPath(); ctx.moveTo(...src); ctx.quadraticCurveTo(mx, my, ...dst);
+      ctx.strokeStyle = col; ctx.lineWidth = Math.max(1.5, fl * 16); ctx.stroke();
+      ctx.fillStyle = '#eef4ff'; ctx.font = '10px system-ui';
+      ctx.fillText(`${lbl} (${(fl*100).toFixed(0)}%)`, mx - 54, my - 6);
+    });
+    [[src,'10k Agents','#38bdf8'],[dst,'Consensus','#a78bfa']].forEach(([[x,y],lb,cl])=>{
+      ctx.beginPath(); ctx.arc(x, y, 18, 0, Math.PI*2); ctx.fillStyle = '#0f172a'; ctx.fill();
+      ctx.strokeStyle = cl; ctx.lineWidth = 2.5; ctx.stroke();
+      ctx.fillStyle = '#eef4ff'; ctx.font = 'bold 10px system-ui'; ctx.fillText(lb, x-24, y+31);
+    });
+  }
+  requestAnimationFrame(drawMfgAnim);
+}
+
+solveKoopmanLive(0.94);
+solveMfgBrowser();
+drawMfgAnim();
+</script>
+</body>
+</html>

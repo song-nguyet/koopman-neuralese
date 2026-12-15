@@ -1,0 +1,13 @@
+[package]
+name = "koopman-cli"
+version = "1.0.0"
+edition = "2021"
+description = "CLI for Koopman-Neuralese: Infinite-Dimensional Koopman EDMD & Lasry-Lions Mean-Field Nash Games"
+license = "MIT"
+
+[[bin]]
+name = "koopman-cli"
+path = "src/main.rs"
+
+[dependencies]
+koopman-core = { path = "../koopman-core" }

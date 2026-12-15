@@ -1,0 +1,27 @@
+{
+  "engine": "KOOPMAN-NEURALESE v1.0.0 Zero-Dependency Rust Operator & Mean-Field Game Core",
+  "runtime_ms": 1.99,
+  "koopman_spectral_edmd": {
+    "observable_hilbert_dim": 9,
+    "training_pairs": 160,
+    "rollout_horizon_steps": 25,
+    "linear_probe_rmse": 0.391071,
+    "koopman_edmd_rmse": 0.000000000013,
+    "precision_gain_x": 29651756202.7,
+    "unstable_swarm_spectral_radius": 1.4042,
+    "instability_bifurcation_detected": true
+  },
+  "lasry_lions_mean_field_nash_game": {
+    "continuum_agent_scale": "10,000+ (N -> inf)",
+    "network_states": 7,
+    "horizon_steps": 4,
+    "fixed_point_iters": 250,
+    "nash_exploitability_residual": 0.0000003250,
+    "max_population_conservation_err": 0.00000000000000,
+    "selfish_myopic_peak_congestion": 0.92314,
+    "mfg_nash_peak_congestion": 0.12758,
+    "bottleneck_congestion_reduction_pct": 86.18,
+    "selfish_social_cost": 6.03619,
+    "mfg_nash_social_cost": 1.19268
+  }
+}
