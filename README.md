@@ -26,6 +26,7 @@
 > 4. **[`sheaf-neuralese` `v2.0.0`](https://github.com/song-nguyet/sheaf-neuralese)** — Cellular Sheaf Cohomology $H^1(\mathcal{K};\mathcal{F})$, Polar Procrustes $O(d)$ Learner & $\mathbb{F}_2$ Persistent Homology.
 > 5. **[`jko-neuralese` `v2.0.0`](https://github.com/song-nguyet/jko-neuralese)** — 1D/2D Wasserstein-2 Fokker–Planck JKO Flows, Entropic Schrödinger Bridges & Unified Monograph PDF.
 > 6. **[`koopman-neuralese` `v1.0.0`](https://github.com/song-nguyet/koopman-neuralese)** *(This Repo)* — Infinite-Dimensional Koopman Operator EDMD Linearization & Lasry–Lions Mean-Field Nash Games.
+> **📋 Evidence status (Baseline 2026):** claim IDs, seeds, artifacts and limits live in the [claims ledger](https://github.com/song-nguyet/song-nguyet.github.io/blob/main/CLAIMS.md); rerun instructions in [REPRO.md](https://github.com/song-nguyet/song-nguyet.github.io/blob/main/REPRO.md). **External independent reproductions: 0** (2026-12-16). This repository is a **formal-model studio** (layer VI) on synthetic systems — not empirical neuralese evidence.
 
 ---
 
