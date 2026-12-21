@@ -1,5 +1,7 @@
 # KOOPMAN-NEURALESE — Infinite-Dimensional Koopman Operator Linearization & 10,000-Agent Mean-Field Nash Games
 
+> **Zenodo DOI:** [`10.5281/zenodo.25467773`](https://doi.org/10.5281/zenodo.25467773) (record version `1.0.0`; archived from the archive-only patch release `v1.0.1`).
+
 <p align="center">
   <a href="https://github.com/song-nguyet/koopman-neuralese/actions"><img src="https://img.shields.io/github/actions/workflow/status/song-nguyet/koopman-neuralese/ci.yml?branch=main&label=Koopman%20%2B%20MFG%20Rust%20CI" alt="CI Status" /></a>
   <a href="https://song-nguyet.github.io/koopman-neuralese/"><img src="https://img.shields.io/badge/Live%20Koopman%20%2B%20MFG%20Studio-WASM%20SIMD-38bdf8" alt="Live Studio" /></a>
