@@ -18,10 +18,10 @@
   <b>Global Linearization of Nonlinear Latent Reasoning Manifolds &amp; Lasry–Lions Coupled HJB / Fokker–Planck Nash Equilibria for $10{,}000+$ Autonomous AI Agents.</b><br/>
   <a href="https://song-nguyet.github.io/koopman-neuralese/"><b>🚀 Launch Live WASM SIMD128 Koopman &amp; Mean-Field Game Studio</b></a> •
   <a href="https://github.com/song-nguyet/koopman-neuralese/releases/download/v1.0.0/Koopman_MFG_Neuralese_Paper_v1.0.pdf"><b>📄 Download Compiled Paper PDF</b></a> •
-  <a href="https://song-nguyet.github.io/"><b>🌐 @song-nguyet Hexalogy Hub &amp; Live LLM Arena</b></a>
+  <a href="https://song-nguyet.github.io/"><b>🌐 @song-nguyet Unified Hub &amp; Live LLM Arena</b></a>
 </p>
 
-> **Part VI of the Post-Language Scientific AI Hexalogy (`@song-nguyet` — [Unified PWA & Live LLM Arena](https://song-nguyet.github.io/)):**
+> **Part VI of the Post-Language Scientific AI ecosystem (originally released as the Hexalogy; current ecosystem: 13 repositories — see the hub):**
 > 1. **[`neuralese-stego-sspj` `v2.0.0`](https://github.com/song-nguyet/neuralese-stego-sspj)** — Real `Qwen2.5-0.5B` $\leftrightarrow$ `SmolLM2-135M` Safetensors steganography & `SSPJ` firewall.
 > 2. **[`holoneuralese` `v2.0.0`](https://github.com/song-nguyet/holoneuralese)** — Universal Unitary Fourier-Phase Torus Bus, Byzantine Riemannian Swarm Consensus & MCP Server.
 > 3. **[`axiom-latentshark` `v2.0.0`](https://github.com/song-nguyet/axiom-latentshark)** — `.npcap` BBP Radar, Sparse Crosscoder Causal GDB & Inductive `Nat` Dependent-Type $\lambda C$ Kernel.
