@@ -1,5 +1,8 @@
 # KOOPMAN-NEURALESE — Infinite-Dimensional Koopman Operator Linearization & 10,000-Agent Mean-Field Nash Games
 
+> 📖 **[Koopman-Neuralese Explained — full scientific explainer (EN/VI) / Giải thích khoa học đầy đủ song ngữ Anh–Việt](https://song-nguyet.github.io/koopman-neuralese-explained.html)**
+
+
 > **Zenodo DOI:** [`10.5281/zenodo.25467773`](https://doi.org/10.5281/zenodo.25467773) (record version `1.0.0`; archived from the archive-only patch release `v1.0.1`).
 
 <p align="center">
