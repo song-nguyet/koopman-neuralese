@@ -1,6 +1,7 @@
 {
   "engine": "KOOPMAN-NEURALESE v1.0.0 Zero-Dependency Rust Operator & Mean-Field Game Core",
-  "runtime_ms": 1.99,
+  "runtime_ms": 2.71,
+  "claim_scope": "synthetic_quadratic_edmd_and_discrete_mean_field_density",
   "koopman_spectral_edmd": {
     "observable_hilbert_dim": 9,
     "training_pairs": 160,
@@ -12,7 +13,7 @@
     "instability_bifurcation_detected": true
   },
   "lasry_lions_mean_field_nash_game": {
-    "continuum_agent_scale": "10,000+ (N -> inf)",
+    "continuum_agent_scale": "normalized_population_density_no_individual_agents",
     "network_states": 7,
     "horizon_steps": 4,
     "fixed_point_iters": 250,

@@ -31,7 +31,7 @@ def render_banner() -> None:
     dr.text((32, 23), "KOOPMAN-NEURALESE v1.0.0 — OPERATOR LINEARIZATION & MEAN-FIELD NASH GAMES", fill=(238, 244, 255), font=f_title)
     dr.text(
         (32, 51),
-        f"Zero-Dependency Rust Core ({data['runtime_ms']} ms) • Infinite-Dimensional Koopman EDMD • Lasry-Lions Coupled HJB + Fokker-Planck 10,000-Agent Swarm",
+        f"Zero-Dependency Rust Core ({data['runtime_ms']} ms) • Synthetic 9-observable EDMD and 7-state density fixtures",
         fill=(142, 164, 210),
         font=f_sub,
     )
@@ -41,7 +41,7 @@ def render_banner() -> None:
 
     # Panel 1: Koopman EDMD Nonlinear Invariant Manifold Linearization
     dr.rounded_rectangle((16, 92, 680, 462), radius=12, fill=(13, 19, 36), outline=(37, 53, 92), width=2)
-    dr.text((34, 106), "1. Koopman EDMD vs. Linear State-Space Probe (25-Step Rollout)", fill=(56, 189, 248), font=f_hdr)
+    dr.text((34, 106), "1. Koopman EDMD (Illustrative Curves; 25-Step Metrics)", fill=(56, 189, 248), font=f_hdr)
 
     pts_true = []
     pts_lin = []
@@ -75,10 +75,10 @@ def render_banner() -> None:
     dr.rounded_rectangle((718, 246, 1330, 270), radius=6, fill=(24, 34, 62))
     dr.rounded_rectangle((718, 246, 718 + int(612 * min(1.0, m_pk)), 270), radius=6, fill=(52, 211, 153))
 
-    dr.text((718, 344), f"Nash Exploitability    : {mfg['nash_exploitability_residual']:.2e} ({mfg['fixed_point_iters']} Coupled HJB-FP Iters)", fill=(52, 211, 153), font=f_mono)
+    dr.text((718, 344), f"L1 Density Residual    : {mfg['nash_exploitability_residual']:.2e} ({mfg['fixed_point_iters']} Coupled HJB-FP Iters)", fill=(52, 211, 153), font=f_mono)
     dr.text((718, 370), f"Selfish Social Cost    : {mfg['selfish_social_cost']:.4f} (Congestion Collapse)", fill=(248, 113, 113), font=f_mono)
     dr.text((718, 396), f"MFG Nash Social Cost   : {mfg['mfg_nash_social_cost']:.4f} (Multi-Corridor Bifurcation)", fill=(52, 211, 153), font=f_mono)
-    dr.text((718, 422), f"Population Mass Drift  : {mfg['max_population_conservation_err']:.1e} (10,000+ Continuum Limit)", fill=(167, 139, 250), font=f_mono)
+    dr.text((718, 422), f"Population Mass Drift  : {mfg['max_population_conservation_err']:.1e} (7-state density)", fill=(167, 139, 250), font=f_mono)
 
     out_p = os.path.join(root, "assets", "koopman_mfg_telemetry.png")
     os.makedirs(os.path.dirname(out_p), exist_ok=True)
