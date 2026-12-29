@@ -1,4 +1,4 @@
-# KOOPMAN-NEURALESE — Infinite-Dimensional Koopman Operator Linearization & 10,000-Agent Mean-Field Nash Games
+# KOOPMAN-NEURALESE — Finite Koopman EDMD & Mean-Field Routing Benchmarks
 
 > 📖 **[Koopman-Neuralese Explained — full scientific explainer (EN/VI) / Giải thích khoa học đầy đủ song ngữ Anh–Việt](https://song-nguyet.github.io/koopman-neuralese-explained.html)**
 
@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <b>Global Linearization of Nonlinear Latent Reasoning Manifolds &amp; Lasry–Lions Coupled HJB / Fokker–Planck Nash Equilibria for $10{,}000+$ Autonomous AI Agents.</b><br/>
+  <b>Nine-observable EDMD and a seven-state mean-field routing fixture.</b><br/>
   <a href="https://song-nguyet.github.io/koopman-neuralese/"><b>🚀 Launch Live WASM SIMD128 Koopman &amp; Mean-Field Game Studio</b></a> •
   <a href="https://github.com/song-nguyet/koopman-neuralese/releases/download/v1.0.0/Koopman_MFG_Neuralese_Paper_v1.0.pdf"><b>📄 Download Compiled Paper PDF</b></a> •
   <a href="https://song-nguyet.github.io/"><b>🌐 @song-nguyet Unified Hub &amp; Live LLM Arena</b></a>
@@ -30,25 +30,25 @@
 > 3. **[`axiom-latentshark` `v2.0.0`](https://github.com/song-nguyet/axiom-latentshark)** — `.npcap` BBP Radar, Sparse Crosscoder Causal GDB & Inductive `Nat` Dependent-Type $\lambda C$ Kernel.
 > 4. **[`sheaf-neuralese` `v2.0.0`](https://github.com/song-nguyet/sheaf-neuralese)** — Cellular Sheaf Cohomology $H^1(\mathcal{K};\mathcal{F})$, Polar Procrustes $O(d)$ Learner & $\mathbb{F}_2$ Persistent Homology.
 > 5. **[`jko-neuralese` `v2.0.0`](https://github.com/song-nguyet/jko-neuralese)** — 1D/2D Wasserstein-2 Fokker–Planck JKO Flows, Entropic Schrödinger Bridges & Unified Monograph PDF.
-> 6. **[`koopman-neuralese` `v1.0.0`](https://github.com/song-nguyet/koopman-neuralese)** *(This Repo)* — Infinite-Dimensional Koopman Operator EDMD Linearization & Lasry–Lions Mean-Field Nash Games.
+> 6. **[`koopman-neuralese`](https://github.com/song-nguyet/koopman-neuralese)** — Finite EDMD and mean-field density evolution.
 > **📋 Evidence status (Baseline 2026):** claim IDs, seeds, artifacts and limits live in the [claims ledger](https://github.com/song-nguyet/song-nguyet.github.io/blob/main/CLAIMS.md); rerun instructions in [REPRO.md](https://github.com/song-nguyet/song-nguyet.github.io/blob/main/REPRO.md). **External independent reproductions: 0** (2026-12-16). This repository is a **formal-model studio** (layer VI) on synthetic systems — not empirical neuralese evidence.
 
 ---
 
 ## Core Mathematical Engines (Zero-Dependency Rust + LLVM `wasm32` SIMD128)
 
-1. **Infinite-Dimensional Koopman Operator Spectral Linearization (`crates/koopman-core/src/koopman_edmd.rs`):**
-   - Lifts nonlinear latent dynamics $h_{t+1} = F(h_t)$ into an observable Hilbert dictionary $\Psi(h) \in \mathbb{R}^M$ where $(\mathcal{K}g)(h) = g(F(h))$ acts linearly, reducing `25`-step closed-loop forecasting RMSE by **`> 100,000,000x`** over linear state-space probes and catching supercritical swarm instabilities ($|\mu_{\max}| > 1$).
+1. **Finite Koopman EDMD (`crates/koopman-core/src/koopman_edmd.rs`):**
+   - Fits a `9 × 9` linear operator on a designed quadratic dynamical system. On one held-out 25-step trajectory, RMSE is about `1.3e-11` versus `0.3911` for the two-state linear baseline. The result depends on the fixture and the chosen observables; it does not establish a general forecasting gain.
 2. **Lasry–Lions Coupled HJB / Fokker–Planck Mean-Field Nash Games (`crates/koopman-core/src/mean_field_games.rs`):**
-   - Solves coupled backward soft-Hamilton–Jacobi–Bellman value equations and forward Fokker–Planck density evolution for `10,000+` continuum agents, driving Nash exploitability below `< 1e-7` and cutting communication bottleneck congestion by **`> 65%`**.
+   - Evolves a normalized population density over seven states and four time steps, with no individual agents simulated. At 250 iterations the time-averaged L1 best-response density residual is `3.25e-7` (above the configured `1e-7` stopping threshold), and peak bottleneck density falls by `86.18%` relative to the congestion-blind baseline. The legacy `nash_exploitability_residual` field reports the density residual, not payoff regret.
 
 ---
 
 ## Giải Thích Chi Tiết Bằng Tiếng Việt
 
-**KOOPMAN-NEURALESE (`v1.0.0`)** là mảnh ghép thứ 6 hoàn thiện **Lục Tuyệt Khoa Học AI Hậu-Ngôn-Ngữ `@song-nguyet`**, giải quyết bài toán mở rộng quy mô từ vài Agent lên **quần thể `10.000+` Agent tự trị**:
-- **Tuyến tính hóa Toàn cục Đa tạp Phi tuyến bằng Toán tử Koopman (`EDMD`):** Nhấc quỹ đạo suy nghĩ phi tuyến lên không gian Hilbert các hàm quan sát $\Psi(h)$ để biến động lực học cong thành phép nhân ma trận tuyến tính chính xác (`giảm sai số dự báo 25 bước hơn 100 triệu lần` so với probe tuyến tính thông thường) và cảnh báo sớm điểm phân nhánh mất ổn định ($|\mu_{\max}| > 1$).
-- **Trò chơi Trường Trung bình Lasry–Lions (`Mean-Field Nash Games`):** Giải hệ phương trình đạo hàm riêng ngược **Hamilton–Jacobi–Bellman (HJB)** kết cặp xuôi **Fokker–Planck** cho giới hạn liên tục $N \to \infty$ tác tử, tự động phân luồng đám đông qua các hành lang ngữ nghĩa song song để giảm **`> 65%`** tắc nghẽn cổ chai với độ lệch cân bằng Nash `< 1e-7`.
+**KOOPMAN-NEURALESE** so sánh EDMD 9 hàm quan sát với baseline tuyến tính trên hệ bậc hai tổng hợp, và mô phỏng mật độ chuẩn hóa trên đồ thị 7 trạng thái.
+- Mức giảm RMSE chỉ áp dụng cho quỹ đạo thử nghiệm đã chọn.
+- Sai số `3.25e-7` là độ lệch mật độ L1 trung bình theo thời gian, không phải chênh lệch lợi ích Nash hay kết quả mô phỏng 10.000 tác tử.
 
 ## License
 MIT License — see [LICENSE](LICENSE).
