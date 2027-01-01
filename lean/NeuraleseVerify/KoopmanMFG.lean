@@ -113,4 +113,28 @@ def lift9 (x1 x2 : Rat) : List Rat :=
 theorem lift9_length (x1 x2 : Rat) : (lift9 x1 x2).length = 9 := by
   simp [lift9]
 
+/-- Koopman pullback composes contravariantly: `K_F K_G = K_{G ∘ F}`. -/
+theorem pullback_comp {α : Type} (F G : α → α) (g : α → Rat) :
+    pullback F (pullback G g) = pullback (fun x => G (F x)) g := by
+  funext x; rfl
+
+/-- Semigroup property of function iteration. -/
+theorem it_add {α : Type} (f : α → α) (m n : Nat) (x : α) :
+    it f (m + n) x = it f m (it f n x) := by
+  induction m with
+  | zero => simp [it]
+  | succ m ih =>
+    simp only [Nat.succ_add, it, ih]
+
+/-- Forward Fokker–Planck mass conservation for a 3-state crowd. -/
+theorem fokker_planck_mass_three
+    (a b c p00 p01 p02 p10 p11 p12 p20 p21 p22 : Rat)
+    (h0 : p00 + p01 + p02 = 1)
+    (h1 : p10 + p11 + p12 = 1)
+    (h2 : p20 + p21 + p22 = 1) :
+    (a * p00 + b * p10 + c * p20) +
+    (a * p01 + b * p11 + c * p21) +
+    (a * p02 + b * p12 + c * p22) = a + b + c := by
+  grind
+
 end Neuralese.Koopman
