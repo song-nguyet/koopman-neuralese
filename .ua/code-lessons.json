@@ -1143,10 +1143,6 @@
           "tourOrder": 12
         }
       ]
-    },
-    "lean/lake-manifest.json": {
-      "overview": "Manifest Lake phiên bản 1.3.0 ghi nhận cấu hình thư mục gói và danh sách `packages` rỗng, xác nhận bản chứng minh Lean không phụ thuộc gói ngoài nào ngoài thư viện chuẩn.",
-      "sections": []
     }
   }
 }
