@@ -137,4 +137,19 @@ theorem fokker_planck_mass_three
     (a * p02 + b * p12 + c * p22) = a + b + c := by
   grind
 
+theorem it_zero {α : Type} (f : α → α) (x : α) : it f 0 x = x := rfl
+
+theorem it_one {α : Type} (f : α → α) (x : α) : it f 1 x = f x := rfl
+
+theorem pullback_id {α : Type} (g : α → Rat) : pullback (fun x => x) g = g := rfl
+
+theorem boltzmann_policy_nonneg (w0 w1 : Rat)
+    (h0 : 0 ≤ w0) (h1 : 0 ≤ w1) (h : w0 + w1 ≠ 0) :
+    0 ≤ (policy w0 w1).1 ∧ 0 ≤ (policy w0 w1).2 := by
+  have hs : 0 < w0 + w1 := by grind
+  unfold policy
+  constructor
+  · exact rat_div_nonneg h0 hs
+  · exact rat_div_nonneg h1 hs
+
 end Neuralese.Koopman
