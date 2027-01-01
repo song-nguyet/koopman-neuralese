@@ -1,0 +1,1597 @@
+{
+  "version": "1.0.0",
+  "analysis": {
+    "version": 1,
+    "runId": "2d066747-b7c6-4852-bf66-0bd3555ebe15",
+    "status": "complete",
+    "expectedFiles": [
+      ".github/workflows/ci.yml",
+      ".github/workflows/release_matrix_and_pdf.yml",
+      ".zenodo.json",
+      "CITATION.cff",
+      "Cargo.toml",
+      "README.md",
+      "artifacts/koopman_telemetry.json",
+      "codemeta.json",
+      "crates/koopman-cli/Cargo.toml",
+      "crates/koopman-cli/src/main.rs",
+      "crates/koopman-core/Cargo.toml",
+      "crates/koopman-core/src/koopman_edmd.rs",
+      "crates/koopman-core/src/lib.rs",
+      "crates/koopman-core/src/mean_field_games.rs",
+      "docs/explained.html",
+      "docs/index.html",
+      "docs/koopman_kernels.wasm",
+      "lean/NeuraleseVerify.lean",
+      "lean/NeuraleseVerify/Basic.lean",
+      "lean/NeuraleseVerify/KoopmanMFG.lean",
+      "lean/README.md",
+      "lean/lake-manifest.json",
+      "lean/lakefile.toml",
+      "paper/main_koopman_neuralese.tex",
+      "scripts/render_koopman_telemetry.py",
+      "wasm/koopman_kernels.c"
+    ],
+    "completedFiles": [
+      ".github/workflows/ci.yml",
+      ".github/workflows/release_matrix_and_pdf.yml",
+      ".zenodo.json",
+      "CITATION.cff",
+      "Cargo.toml",
+      "README.md",
+      "artifacts/koopman_telemetry.json",
+      "codemeta.json",
+      "crates/koopman-cli/Cargo.toml",
+      "crates/koopman-cli/src/main.rs",
+      "crates/koopman-core/Cargo.toml",
+      "crates/koopman-core/src/koopman_edmd.rs",
+      "crates/koopman-core/src/lib.rs",
+      "crates/koopman-core/src/mean_field_games.rs",
+      "docs/explained.html",
+      "docs/index.html",
+      "docs/koopman_kernels.wasm",
+      "lean/NeuraleseVerify.lean",
+      "lean/NeuraleseVerify/Basic.lean",
+      "lean/NeuraleseVerify/KoopmanMFG.lean",
+      "lean/README.md",
+      "lean/lake-manifest.json",
+      "lean/lakefile.toml",
+      "paper/main_koopman_neuralese.tex",
+      "scripts/render_koopman_telemetry.py",
+      "wasm/koopman_kernels.c"
+    ],
+    "failures": []
+  },
+  "project": {
+    "name": "koopman-neuralese",
+    "languages": [
+      "c",
+      "cff",
+      "html",
+      "json",
+      "lean",
+      "markdown",
+      "python",
+      "rust",
+      "tex",
+      "toml",
+      "wasm",
+      "yaml"
+    ],
+    "frameworks": [
+      "GitHub Actions"
+    ],
+    "description": "Bộ benchmark và studio mô hình hóa toán học cho Finite Koopman EDMD (chín observable) và mean-field Nash games kiểu Lasry–Lions trên fixture định tuyến bảy trạng thái. Phần lõi viết bằng Rust không phụ thuộc crate bên ngoài, kèm package Lean để kiểm chứng hình thức, kernel C biên dịch sang WebAssembly SIMD128 và trang giải thích HTML.",
+    "analyzedAt": "2027-01-01T04:26:59.701Z",
+    "gitCommitHash": "3f1636cd98c2802612e240179ba80556b1895023"
+  },
+  "nodes": [
+    {
+      "id": "file:crates/koopman-core/src/koopman_edmd.rs",
+      "type": "file",
+      "name": "koopman_edmd.rs",
+      "filePath": "crates/koopman-core/src/koopman_edmd.rs",
+      "summary": "Cài đặt EDMD (Extended Dynamic Mode Decomposition) cho toán tử Koopman: nâng trạng thái ẩn 2 chiều lên 9 observable đa thức, giải hệ tuyến hệ số bằng khử Gauss có pivoting và chạy benchmark so sánh dự báo nhiều bước với linear probe cùng phát hiện phân nhánh phổ bất ổn.",
+      "tags": [
+        "rust",
+        "koopman-edmd",
+        "benchmark",
+        "linear-algebra",
+        "spectral-analysis"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Rust thuần không phụ thuộc crate ngoài, dùng mảng phẳng và #[cfg(test)] với một bài test khẳng định EDMD vượt trội linear probe."
+    },
+    {
+      "id": "file:crates/koopman-core/src/lib.rs",
+      "type": "file",
+      "name": "lib.rs",
+      "filePath": "crates/koopman-core/src/lib.rs",
+      "summary": "Điểm vào crate koopman-core, khai báo và tái xuất hai module koopman_edmd và mean_field_games.",
+      "tags": [
+        "rust",
+        "entry-point",
+        "barrel",
+        "module-declaration"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:crates/koopman-core/src/mean_field_games.rs",
+      "type": "file",
+      "name": "mean_field_games.rs",
+      "filePath": "crates/koopman-core/src/mean_field_games.rs",
+      "summary": "Giải trò chơi mean-field Nash kiểu Lasry–Lions trên đồ thị định tuyến 7 trạng thái bằng cặp phương trình HJB ngược và Fokker–Planck tiến, lặp điểm bất động có giảm chấn và so sánh với định tuyến ích kỷ myopic.",
+      "tags": [
+        "rust",
+        "mean-field-games",
+        "nash-equilibrium",
+        "hjb-fokker-planck",
+        "benchmark"
+      ],
+      "complexity": "complex",
+      "languageNotes": "Rust thuần không phụ thuộc crate ngoài; chi phí mạng lưới lưu dưới dạng bảng tĩnh &'static [(usize, f64)] và chính sách Boltzmann dùng logsumexp để ổn định số học."
+    },
+    {
+      "id": "class:crates/koopman-core/src/koopman_edmd.rs:KoopmanBenchmarkReport",
+      "type": "class",
+      "name": "KoopmanBenchmarkReport",
+      "filePath": "crates/koopman-core/src/koopman_edmd.rs",
+      "lineRange": [
+        10,
+        19
+      ],
+      "summary": "Struct công khai chứa kết quả benchmark: số chiều observable, số cặp huấn luyện, chân trời rollout, RMSE của linear probe và Koopman EDMD, hệ số lợi thế chính xác, bán kính phổ trội và cờ phát hiện phân nhánh bất ổn.",
+      "tags": [
+        "rust",
+        "data-model",
+        "benchmark-report",
+        "public-api"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/koopman-core/src/koopman_edmd.rs:lift_observables_2d",
+      "type": "function",
+      "name": "lift_observables_2d",
+      "filePath": "crates/koopman-core/src/koopman_edmd.rs",
+      "lineRange": [
+        23,
+        37
+      ],
+      "summary": "Nâng trạng thái ẩn (x1, x2) thành vector 9 observable đa thức gồm hằng số, bậc một, bậc hai và bậc ba để tuyến tính hóa động lực phi tuyến.",
+      "tags": [
+        "rust",
+        "feature-map",
+        "observables",
+        "public-api"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/koopman-core/src/koopman_edmd.rs:solve_linear_system",
+      "type": "function",
+      "name": "solve_linear_system",
+      "filePath": "crates/koopman-core/src/koopman_edmd.rs",
+      "lineRange": [
+        41,
+        95
+      ],
+      "summary": "Giải hệ tuyến tính dày đặc M·X = B bằng khử Gauss với chọn phần tử trội theo cột và thế ngược, xử lý nhiều vế phải cùng lúc mà không cần thư viện ngoài.",
+      "tags": [
+        "rust",
+        "linear-algebra",
+        "gaussian-elimination",
+        "public-api"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:crates/koopman-core/src/koopman_edmd.rs:step_nonlinear_latent_manifold",
+      "type": "function",
+      "name": "step_nonlinear_latent_manifold",
+      "filePath": "crates/koopman-core/src/koopman_edmd.rs",
+      "lineRange": [
+        100,
+        104
+      ],
+      "summary": "Mô phỏng một bước của hệ động lực đa tạp chậm Brunton–Proctor–Kutz bậc hai, ánh xạ (x1, x2) sang trạng thái kế tiếp theo tham số mu, lam và gamma.",
+      "tags": [
+        "rust",
+        "dynamical-system",
+        "nonlinear-manifold",
+        "public-api"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/koopman-core/src/koopman_edmd.rs:estimate_spectral_radius",
+      "type": "function",
+      "name": "estimate_spectral_radius",
+      "filePath": "crates/koopman-core/src/koopman_edmd.rs",
+      "lineRange": [
+        107,
+        126
+      ],
+      "summary": "Ước lượng bán kính phổ của toán tử m×m bằng lặp lũy thừa 45 vòng kèm chuẩn hóa vector, dùng để kiểm tra tính bất ổn của toán tử Koopman.",
+      "tags": [
+        "rust",
+        "spectral-analysis",
+        "power-iteration",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:crates/koopman-core/src/koopman_edmd.rs:run_koopman_vs_linear_benchmark",
+      "type": "function",
+      "name": "run_koopman_vs_linear_benchmark",
+      "filePath": "crates/koopman-core/src/koopman_edmd.rs",
+      "lineRange": [
+        131,
+        257
+      ],
+      "summary": "Thu thập 160 cặp dịch chuyển một bước, lần lượt fit linear probe 2×2 và toán tử EDMD 9×9, đánh giá rollout 25 bước trên trạng thái chưa thấy và kiểm tra bán kính phổ trên chế độ bất ổn để trả về báo cáo benchmark.",
+      "tags": [
+        "rust",
+        "benchmark",
+        "edmd",
+        "rollout-evaluation",
+        "public-api"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:crates/koopman-core/src/koopman_edmd.rs:test_koopman_edmd_crushes_linear_probe_on_nonlinear_manifold",
+      "type": "function",
+      "name": "test_koopman_edmd_crushes_linear_probe_on_nonlinear_manifold",
+      "filePath": "crates/koopman-core/src/koopman_edmd.rs",
+      "lineRange": [
+        264,
+        278
+      ],
+      "summary": "Kiểm thử khẳng định linear probe thất bại trên đa tạp bậc hai trong khi EDMD đạt RMSE dưới 1e-6, cùng phát hiện phân nhánh bất ổn.",
+      "tags": [
+        "rust",
+        "test",
+        "benchmark",
+        "verification"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:crates/koopman-core/src/mean_field_games.rs:MeanFieldGameReport",
+      "type": "class",
+      "name": "MeanFieldGameReport",
+      "filePath": "crates/koopman-core/src/mean_field_games.rs",
+      "lineRange": [
+        15,
+        26
+      ],
+      "summary": "Struct công khai tổng hợp kết quả trò chơi mean-field: số trạng thái, chân trời, số vòng lặp điểm bất động, độ bất khả khai thác Nash, sai số khối lượng dân số, đỉnh tắc nghẽn và chi phí xã hội của cả hai chiến lược.",
+      "tags": [
+        "rust",
+        "data-model",
+        "game-report",
+        "public-api"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:crates/koopman-core/src/mean_field_games.rs:solve_hjb_and_forward_fp",
+      "type": "function",
+      "name": "solve_hjb_and_forward_fp",
+      "filePath": "crates/koopman-core/src/mean_field_games.rs",
+      "lineRange": [
+        72,
+        129
+      ],
+      "summary": "Với mật độ dân số cố định, giải HJB entropic ngược để lấy giá trị và chính sách phản hồi Boltzmann, rồi lan truyền Fokker–Planck tiến để tính mật độ cảm ứng và chi phí xã hội.",
+      "tags": [
+        "rust",
+        "hjb-equation",
+        "fokker-planck",
+        "dynamic-programming"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:crates/koopman-core/src/mean_field_games.rs:solve_lasry_lions_mfg",
+      "type": "function",
+      "name": "solve_lasry_lions_mfg",
+      "filePath": "crates/koopman-core/src/mean_field_games.rs",
+      "lineRange": [
+        132,
+        195
+      ],
+      "summary": "Tính mốc định tuyến ích kỷ myopic rồi lặp điểm bất động HJB/Fokker–Planck có giảm chấn tới khi độ bất khả khai thác Nash nhỏ hơn 1e-7, trả về báo cáo mức giảm tắc nghẽn nút cổ chai và chi phí xã hội.",
+      "tags": [
+        "rust",
+        "mean-field-games",
+        "fixed-point-iteration",
+        "nash-equilibrium",
+        "public-api"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:crates/koopman-core/src/mean_field_games.rs:test_lasry_lions_mfg_converges_to_nash_and_eliminates_bottleneck_collapse",
+      "type": "function",
+      "name": "test_lasry_lions_mfg_converges_to_nash_and_eliminates_bottleneck_collapse",
+      "filePath": "crates/koopman-core/src/mean_field_games.rs",
+      "lineRange": [
+        202,
+        221
+      ],
+      "summary": "Kiểm thử xác nhận điểm bất động Nash hội tụ, bảo toàn khối lượng dân số và giảm hơn 55% tắc nghẽn nút cổ chai so với định tuyến ích kỷ.",
+      "tags": [
+        "rust",
+        "test",
+        "convergence",
+        "verification"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "pipeline:.github/workflows/ci.yml",
+      "type": "pipeline",
+      "name": "ci.yml",
+      "filePath": ".github/workflows/ci.yml",
+      "summary": "Quy trình GitHub Actions chạy toàn bộ kiểm thử Rust không phụ thuộc crate ngoài cho EDMD Koopman và mean-field Nash, sau đó gọi koopman-cli verify-all để tạo telemetry và bước kiểm tra Python đối chiếu artifact telemetry đã commit nhằm chặn drift (bỏ qua trường thời gian, dung sai tương đối 1e-4 và tuyệt đối 1e-6).",
+      "tags": [
+        "ci-cd",
+        "kiểm-thử",
+        "xác-minh-telemetry",
+        "rust",
+        "github-actions"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Bước gate drift nhúng trực tiếp một script Python heredoc vào YAML, so sánh JSON đệ quy với git show HEAD."
+    },
+    {
+      "id": "pipeline:.github/workflows/release_matrix_and_pdf.yml",
+      "type": "pipeline",
+      "name": "release_matrix_and_pdf.yml",
+      "filePath": ".github/workflows/release_matrix_and_pdf.yml",
+      "summary": "Quy trình phát hành gồm hai job: biên dịch bài báo LaTeX bằng Tectonic để tạo PDF và đính kèm PDF cùng kernel WASM SIMD vào GitHub Release, đồng thời build binary koopman-cli gốc cho Linux x86_64, macOS ARM64 và Windows x86_64 theo ma trận rồi upload lên release.",
+      "tags": [
+        "ci-cd",
+        "phát-hành",
+        "ma-trận-build",
+        "latex",
+        "wasm"
+      ],
+      "complexity": "moderate",
+      "languageNotes": "Dùng ma trận include ba nền tảng, quyền contents: write và hai bot bên thứ ba được ghim theo commit SHA."
+    },
+    {
+      "id": "config:.zenodo.json",
+      "type": "config",
+      "name": ".zenodo.json",
+      "filePath": ".zenodo.json",
+      "summary": "Metadata lưu trữ Zenodo cho bản phát hành v1.0.0 của Koopman-Neuralese, khai báo tiêu đề, mô tả, giấy phép MIT, tác giả, từ khóa và các định danh liên quan.",
+      "tags": [
+        "configuration",
+        "metadata",
+        "zenodo",
+        "publication"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:Cargo.toml",
+      "type": "config",
+      "name": "Cargo.toml",
+      "filePath": "Cargo.toml",
+      "summary": "Cấu hình workspace Cargo gồm hai crate koopman-core và koopman-cli, kèm hồ sơ release bật tối ưu tối đa, LTO và một đơn vị sinh mã.",
+      "tags": [
+        "configuration",
+        "rust",
+        "workspace",
+        "build-system"
+      ],
+      "complexity": "simple",
+      "languageNotes": "TOML workspace với resolver 2 và profile release dùng lto = true, codegen-units = 1."
+    },
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Tài liệu tổng quan dự án giới thiệu benchmark Finite Koopman EDMD chín observable và mean-field Nash games kiểu Lasry–Lions, liên kết studio WebAssembly, DOI Zenodo và nhấn mạnh phạm vi mô hình hình thức trên hệ tổng hợp.",
+      "tags": [
+        "documentation",
+        "entry-point",
+        "overview",
+        "benchmark"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:codemeta.json",
+      "type": "config",
+      "name": "codemeta.json",
+      "filePath": "codemeta.json",
+      "summary": "Mô tả siêu dữ liệu phần mềm theo chuẩn CodeMeta 2.0 cho koopman-neuralese, bao gồm phiên bản, giấy phép MIT, ngôn ngữ Rust/WebAssembly, tác giả và liên kết liên quan.",
+      "tags": [
+        "configuration",
+        "metadata",
+        "codemeta",
+        "software-citation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "document:lean/README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "lean/README.md",
+      "summary": "Tài liệu hướng dẫn thư mục chứng minh Lean 4 cho lõi đại số của dự án: liệt kê hai tệp mô hình `KoopmanMFG.lean` và `Basic.lean`, cách chạy `lake build` với toolchain Lean 4.39+, các tên định lý chính (Koopman, EDMD, chính sách Boltzmann) và tuyên bố giới hạn phạm vi của mô hình.",
+      "tags": [
+        "documentation",
+        "lean4",
+        "verification",
+        "build-instructions",
+        "entry-point"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:lean/lake-manifest.json",
+      "type": "config",
+      "name": "lake-manifest.json",
+      "filePath": "lean/lake-manifest.json",
+      "summary": "Manifest Lake phiên bản 1.3.0 ghi nhận cấu hình thư mục gói và danh sách `packages` rỗng, xác nhận bản chứng minh Lean không phụ thuộc gói ngoài nào ngoài thư viện chuẩn.",
+      "tags": [
+        "configuration",
+        "lean4",
+        "lake",
+        "build-system",
+        "dependency-manifest"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:lean/lakefile.toml",
+      "type": "config",
+      "name": "lakefile.toml",
+      "filePath": "lean/lakefile.toml",
+      "summary": "Tệp cấu hình xây dựng Lake khai báo gói `neuralese-lean-koopman_neuralese` phiên bản 1.0.0 với thư viện Lean `NeuraleseVerify` làm mục tiêu mặc định duy nhất.",
+      "tags": [
+        "configuration",
+        "lean4",
+        "lake",
+        "build-system",
+        "lean-library"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:CITATION.cff",
+      "type": "file",
+      "name": "CITATION.cff",
+      "filePath": "CITATION.cff",
+      "summary": "Tệp siêu dữ liệu trích dẫn CFF cho công trình Koopman-Neuralese v1.0.0, khai báo tác giả, giấy phép MIT, từ khóa và DOI Zenodo.",
+      "tags": [
+        "trích-dẫn",
+        "siêu-dữ-liệu",
+        "cff",
+        "mit",
+        "doi"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:artifacts/koopman_telemetry.json",
+      "type": "config",
+      "name": "koopman_telemetry.json",
+      "filePath": "artifacts/koopman_telemetry.json",
+      "summary": "Dữ liệu telemetry đã sinh của benchmark Koopman EDMD chín observable và trò chơi Nash trường trung bình Lasry–Lions bảy trạng thái, ghi RMSE, bán kính phổ và mức giảm tắc nghẽn.",
+      "tags": [
+        "telemetry",
+        "benchmark",
+        "edmd",
+        "mean-field-games",
+        "dữ-liệu-kiểm-chứng"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:crates/koopman-cli/Cargo.toml",
+      "type": "config",
+      "name": "Cargo.toml",
+      "filePath": "crates/koopman-cli/Cargo.toml",
+      "summary": "Cấu hình gói Cargo cho binary dòng lệnh koopman-cli, trỏ tới src/main.rs và phụ thuộc crate koopman-core theo đường dẫn cục bộ.",
+      "tags": [
+        "cấu-hình",
+        "cargo",
+        "cli",
+        "rust",
+        "build-system"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:crates/koopman-cli/src/main.rs",
+      "type": "file",
+      "name": "main.rs",
+      "filePath": "crates/koopman-cli/src/main.rs",
+      "summary": "Điểm vào CLI chạy benchmark Koopman EDMD và giải trò chơi Nash trường trung bình, định dạng báo cáo JSON telemetry rồi ghi ra thư mục đích.",
+      "tags": [
+        "entry-point",
+        "cli",
+        "rust",
+        "telemetry",
+        "benchmark"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:crates/koopman-cli/src/main.rs:run_verification",
+      "type": "function",
+      "name": "run_verification",
+      "filePath": "crates/koopman-cli/src/main.rs",
+      "lineRange": [
+        9,
+        43
+      ],
+      "summary": "Chạy benchmark Koopman đối chứng và giải trò chơi Nash trường trung bình, đo thời gian chạy, tạo chuỗi JSON telemetry và ghi tệp koopman_telemetry.json.",
+      "tags": [
+        "benchmark",
+        "telemetry",
+        "rust",
+        "cli"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:crates/koopman-cli/src/main.rs:main",
+      "type": "function",
+      "name": "main",
+      "filePath": "crates/koopman-cli/src/main.rs",
+      "lineRange": [
+        45,
+        55
+      ],
+      "summary": "Đọc tham số dòng lệnh để chọn thư mục đầu ra (mặc định artifacts), gọi run_verification và thoát với mã lỗi nếu thất bại.",
+      "tags": [
+        "entry-point",
+        "cli",
+        "rust"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:crates/koopman-core/Cargo.toml",
+      "type": "config",
+      "name": "Cargo.toml",
+      "filePath": "crates/koopman-core/Cargo.toml",
+      "summary": "Cấu hình gói Cargo cho thư viện koopman-core không phụ thuộc crate ngoài, khai báo thư viện tại src/lib.rs.",
+      "tags": [
+        "cấu-hình",
+        "cargo",
+        "rust",
+        "thư-viện"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:docs/explained.html",
+      "type": "file",
+      "name": "explained.html",
+      "filePath": "docs/explained.html",
+      "summary": "Trang giải thích song ngữ Anh–Việt về lý thuyết Koopman EDMD, phát hiện bất ổn phổ, trò chơi trường trung bình Lasry–Lions, kèm số đo kiểm chứng lại và các điểm yếu đã biết.",
+      "tags": [
+        "markup",
+        "html",
+        "giải-thích",
+        "song-ngữ",
+        "tài-liệu"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:docs/index.html",
+      "type": "file",
+      "name": "index.html",
+      "filePath": "docs/index.html",
+      "summary": "Trang studio HTML tương tác mô phỏng trực tiếp EDMD chín observable và định tuyến mật độ bảy trạng thái, tải kernel WASM SIMD128 và vẽ biểu đồ trên canvas.",
+      "tags": [
+        "markup",
+        "html",
+        "studio",
+        "wasm",
+        "trực-quan-hóa"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:docs/koopman_kernels.wasm",
+      "type": "file",
+      "name": "koopman_kernels.wasm",
+      "filePath": "docs/koopman_kernels.wasm",
+      "summary": "Module WebAssembly SIMD128 đã biên dịch từ wasm/koopman_kernels.c, cung cấp hai hạt nhân lift chín observable và bước lan truyền tuyến tính 9×9 cho trang docs/index.html.",
+      "tags": [
+        "wasm",
+        "webassembly",
+        "simd",
+        "kernel",
+        "binary"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:lean/NeuraleseVerify.lean",
+      "type": "file",
+      "name": "NeuraleseVerify.lean",
+      "filePath": "lean/NeuraleseVerify.lean",
+      "summary": "Tệp nhập gốc của gói Lean NeuraleseVerify, gom hai module Basic và KoopmanMFG.",
+      "tags": [
+        "lean",
+        "gói",
+        "entry-point",
+        "xác-minh"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:lean/NeuraleseVerify/Basic.lean",
+      "type": "file",
+      "name": "Basic.lean",
+      "filePath": "lean/NeuraleseVerify/Basic.lean",
+      "summary": "Các bổ đề đại số hữu tỉ dùng chung trên Rat (tính dương, bình phương không âm, phép chia và thứ tự) để phục vụ kiểm chứng không cần Mathlib.",
+      "tags": [
+        "lean",
+        "đại-số",
+        "rat",
+        "bổ-đề",
+        "xác-minh"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:lean/NeuraleseVerify/KoopmanMFG.lean",
+      "type": "file",
+      "name": "KoopmanMFG.lean",
+      "filePath": "lean/NeuraleseVerify/KoopmanMFG.lean",
+      "summary": "Hình thức hóa tính tuyến tính của toán tử Koopman, định lý EDMD tuyến tính chính xác theo mọi bước, chuẩn hóa chính sách Boltzmann–Nash và bảo toàn khối lượng Fokker–Planck.",
+      "tags": [
+        "lean",
+        "koopman",
+        "edmd",
+        "mean-field-games",
+        "xác-minh"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:paper/main_koopman_neuralese.tex",
+      "type": "file",
+      "name": "main_koopman_neuralese.tex",
+      "filePath": "paper/main_koopman_neuralese.tex",
+      "summary": "Bản thảo LaTeX mô tả hai fixture EDMD chín observable và định tuyến trường trung bình bảy trạng thái, kèm bảng số liệu kiểm chứng và hình telemetry.",
+      "tags": [
+        "latex",
+        "bài-báo",
+        "benchmark",
+        "koopman",
+        "mean-field-games"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:scripts/render_koopman_telemetry.py",
+      "type": "file",
+      "name": "render_koopman_telemetry.py",
+      "filePath": "scripts/render_koopman_telemetry.py",
+      "summary": "Script Python dùng Pillow đọc telemetry JSON và vẽ banner khoa học hai bảng (EDMD và trò chơi Nash trường trung bình) ra assets/koopman_mfg_telemetry.png.",
+      "tags": [
+        "script",
+        "python",
+        "trực-quan-hóa",
+        "telemetry",
+        "pillow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:scripts/render_koopman_telemetry.py:load_font",
+      "type": "function",
+      "name": "load_font",
+      "filePath": "scripts/render_koopman_telemetry.py",
+      "lineRange": [
+        9,
+        13
+      ],
+      "summary": "Tải font TrueType từ đường dẫn chỉ định, quay về font mặc định của Pillow nếu không tìm thấy.",
+      "tags": [
+        "python",
+        "font",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:scripts/render_koopman_telemetry.py:render_banner",
+      "type": "function",
+      "name": "render_banner",
+      "filePath": "scripts/render_koopman_telemetry.py",
+      "lineRange": [
+        16,
+        86
+      ],
+      "summary": "Đọc telemetry JSON, vẽ banner hai bảng với biểu đồ EDMD và thanh so sánh tắc nghẽn Nash, lưu ảnh PNG và in đường dẫn kết quả.",
+      "tags": [
+        "python",
+        "trực-quan-hóa",
+        "banner",
+        "pillow"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:wasm/koopman_kernels.c",
+      "type": "file",
+      "name": "koopman_kernels.c",
+      "filePath": "wasm/koopman_kernels.c",
+      "summary": "Mã nguồn C độc lập cho wasm32 SIMD128 xuất hai hàm lift chín observable đa thức bậc ba và bước nhân ma trận 9×9 cho quỹ đạo Koopman.",
+      "tags": [
+        "c",
+        "wasm",
+        "simd",
+        "kernel",
+        "koopman"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:wasm/koopman_kernels.c:wasm_koopman_lift9",
+      "type": "function",
+      "name": "wasm_koopman_lift9",
+      "filePath": "wasm/koopman_kernels.c",
+      "lineRange": [
+        4,
+        16
+      ],
+      "summary": "Tính vector chín observable đa thức bậc ba (hằng số, bậc một, bậc hai, bậc ba) từ hai biến trạng thái.",
+      "tags": [
+        "c",
+        "wasm",
+        "koopman",
+        "lift"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:wasm/koopman_kernels.c:wasm_koopman_step9",
+      "type": "function",
+      "name": "wasm_koopman_step9",
+      "filePath": "wasm/koopman_kernels.c",
+      "lineRange": [
+        18,
+        26
+      ],
+      "summary": "Nhân ma trận Koopman 9×9 với vector observable đầu vào để tạo rollout tuyến tính một bước.",
+      "tags": [
+        "c",
+        "wasm",
+        "ma-trận",
+        "rollout"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:crates/koopman-core/src/koopman_edmd.rs",
+      "target": "class:crates/koopman-core/src/koopman_edmd.rs:KoopmanBenchmarkReport",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/koopman-core/src/koopman_edmd.rs",
+      "target": "function:crates/koopman-core/src/koopman_edmd.rs:lift_observables_2d",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/koopman-core/src/koopman_edmd.rs",
+      "target": "function:crates/koopman-core/src/koopman_edmd.rs:solve_linear_system",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/koopman-core/src/koopman_edmd.rs",
+      "target": "function:crates/koopman-core/src/koopman_edmd.rs:step_nonlinear_latent_manifold",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/koopman-core/src/koopman_edmd.rs",
+      "target": "function:crates/koopman-core/src/koopman_edmd.rs:run_koopman_vs_linear_benchmark",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/koopman-core/src/koopman_edmd.rs:run_koopman_vs_linear_benchmark",
+      "target": "function:crates/koopman-core/src/koopman_edmd.rs:step_nonlinear_latent_manifold",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/koopman-core/src/koopman_edmd.rs:run_koopman_vs_linear_benchmark",
+      "target": "function:crates/koopman-core/src/koopman_edmd.rs:solve_linear_system",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/koopman-core/src/koopman_edmd.rs:run_koopman_vs_linear_benchmark",
+      "target": "function:crates/koopman-core/src/koopman_edmd.rs:lift_observables_2d",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/koopman-core/src/koopman_edmd.rs:run_koopman_vs_linear_benchmark",
+      "target": "function:crates/koopman-core/src/koopman_edmd.rs:estimate_spectral_radius",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/koopman-core/src/koopman_edmd.rs:test_koopman_edmd_crushes_linear_probe_on_nonlinear_manifold",
+      "target": "function:crates/koopman-core/src/koopman_edmd.rs:run_koopman_vs_linear_benchmark",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/koopman-core/src/mean_field_games.rs",
+      "target": "class:crates/koopman-core/src/mean_field_games.rs:MeanFieldGameReport",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/koopman-core/src/mean_field_games.rs",
+      "target": "function:crates/koopman-core/src/mean_field_games.rs:solve_lasry_lions_mfg",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/koopman-core/src/mean_field_games.rs:solve_hjb_and_forward_fp",
+      "target": "file:crates/koopman-core/src/mean_field_games.rs",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/koopman-core/src/mean_field_games.rs:solve_lasry_lions_mfg",
+      "target": "function:crates/koopman-core/src/mean_field_games.rs:solve_hjb_and_forward_fp",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:crates/koopman-core/src/mean_field_games.rs:test_lasry_lions_mfg_converges_to_nash_and_eliminates_bottleneck_collapse",
+      "target": "function:crates/koopman-core/src/mean_field_games.rs:solve_lasry_lions_mfg",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/koopman-core/src/koopman_edmd.rs",
+      "target": "class:crates/koopman-core/src/koopman_edmd.rs:KoopmanBenchmarkReport",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/koopman-core/src/koopman_edmd.rs",
+      "target": "function:crates/koopman-core/src/koopman_edmd.rs:lift_observables_2d",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/koopman-core/src/koopman_edmd.rs",
+      "target": "function:crates/koopman-core/src/koopman_edmd.rs:solve_linear_system",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/koopman-core/src/koopman_edmd.rs",
+      "target": "function:crates/koopman-core/src/koopman_edmd.rs:step_nonlinear_latent_manifold",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/koopman-core/src/koopman_edmd.rs",
+      "target": "function:crates/koopman-core/src/koopman_edmd.rs:estimate_spectral_radius",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/koopman-core/src/koopman_edmd.rs",
+      "target": "function:crates/koopman-core/src/koopman_edmd.rs:run_koopman_vs_linear_benchmark",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/koopman-core/src/koopman_edmd.rs",
+      "target": "function:crates/koopman-core/src/koopman_edmd.rs:test_koopman_edmd_crushes_linear_probe_on_nonlinear_manifold",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/koopman-core/src/mean_field_games.rs",
+      "target": "class:crates/koopman-core/src/mean_field_games.rs:MeanFieldGameReport",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/koopman-core/src/mean_field_games.rs",
+      "target": "function:crates/koopman-core/src/mean_field_games.rs:solve_hjb_and_forward_fp",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/koopman-core/src/mean_field_games.rs",
+      "target": "function:crates/koopman-core/src/mean_field_games.rs:solve_lasry_lions_mfg",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/koopman-core/src/mean_field_games.rs",
+      "target": "function:crates/koopman-core/src/mean_field_games.rs:test_lasry_lions_mfg_converges_to_nash_and_eliminates_bottleneck_collapse",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "pipeline:.github/workflows/ci.yml",
+      "target": "file:crates/koopman-cli/src/main.rs",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/ci.yml",
+      "target": "file:crates/koopman-core/src/koopman_edmd.rs",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/ci.yml",
+      "target": "file:crates/koopman-core/src/mean_field_games.rs",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/ci.yml",
+      "target": "config:artifacts/koopman_telemetry.json",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/ci.yml",
+      "target": "config:Cargo.toml",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/release_matrix_and_pdf.yml",
+      "target": "file:paper/main_koopman_neuralese.tex",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/release_matrix_and_pdf.yml",
+      "target": "file:crates/koopman-cli/src/main.rs",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/release_matrix_and_pdf.yml",
+      "target": "file:docs/koopman_kernels.wasm",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "pipeline:.github/workflows/release_matrix_and_pdf.yml",
+      "target": "file:wasm/koopman_kernels.c",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "pipeline:.github/workflows/release_matrix_and_pdf.yml",
+      "target": "config:Cargo.toml",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:Cargo.toml",
+      "target": "file:crates/koopman-core/src/lib.rs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:Cargo.toml",
+      "target": "file:crates/koopman-cli/src/main.rs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:crates/koopman-core/src/koopman_edmd.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:crates/koopman-core/src/mean_field_games.rs",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:docs/index.html",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:docs/explained.html",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:.zenodo.json",
+      "target": "document:README.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:codemeta.json",
+      "target": "document:README.md",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:codemeta.json",
+      "target": "config:.zenodo.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:lean/README.md",
+      "target": "file:lean/NeuraleseVerify/KoopmanMFG.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:lean/README.md",
+      "target": "file:lean/NeuraleseVerify/Basic.lean",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:lean/README.md",
+      "target": "config:lean/lakefile.toml",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:lean/lake-manifest.json",
+      "target": "config:lean/lakefile.toml",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:lean/lakefile.toml",
+      "target": "file:lean/NeuraleseVerify.lean",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:lean/lakefile.toml",
+      "target": "file:lean/NeuraleseVerify/Basic.lean",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:lean/lakefile.toml",
+      "target": "file:lean/NeuraleseVerify/KoopmanMFG.lean",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:crates/koopman-cli/src/main.rs:main",
+      "target": "function:crates/koopman-cli/src/main.rs:run_verification",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/render_koopman_telemetry.py",
+      "target": "function:scripts/render_koopman_telemetry.py:load_font",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:scripts/render_koopman_telemetry.py",
+      "target": "function:scripts/render_koopman_telemetry.py:render_banner",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:wasm/koopman_kernels.c",
+      "target": "function:wasm/koopman_kernels.c:wasm_koopman_lift9",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:wasm/koopman_kernels.c",
+      "target": "function:wasm/koopman_kernels.c:wasm_koopman_step9",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:crates/koopman-cli/src/main.rs",
+      "target": "file:crates/koopman-core/src/koopman_edmd.rs",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:crates/koopman-cli/src/main.rs",
+      "target": "file:crates/koopman-core/src/mean_field_games.rs",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:crates/koopman-cli/Cargo.toml",
+      "target": "file:crates/koopman-cli/src/main.rs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:crates/koopman-cli/Cargo.toml",
+      "target": "config:crates/koopman-core/Cargo.toml",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:crates/koopman-core/Cargo.toml",
+      "target": "file:crates/koopman-core/src/lib.rs",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:docs/index.html",
+      "target": "file:docs/koopman_kernels.wasm",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:docs/index.html",
+      "target": "file:docs/explained.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:docs/explained.html",
+      "target": "file:docs/index.html",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:docs/explained.html",
+      "target": "file:crates/koopman-core/src/koopman_edmd.rs",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:docs/explained.html",
+      "target": "file:crates/koopman-core/src/mean_field_games.rs",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:docs/index.html",
+      "target": "file:crates/koopman-core/src/koopman_edmd.rs",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:docs/index.html",
+      "target": "file:crates/koopman-core/src/mean_field_games.rs",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:wasm/koopman_kernels.c",
+      "target": "file:docs/koopman_kernels.wasm",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:scripts/render_koopman_telemetry.py",
+      "target": "config:artifacts/koopman_telemetry.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:artifacts/koopman_telemetry.json",
+      "target": "file:crates/koopman-cli/src/main.rs",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:lean/NeuraleseVerify.lean",
+      "target": "file:lean/NeuraleseVerify/Basic.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:lean/NeuraleseVerify.lean",
+      "target": "file:lean/NeuraleseVerify/KoopmanMFG.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:lean/NeuraleseVerify/KoopmanMFG.lean",
+      "target": "file:lean/NeuraleseVerify/Basic.lean",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:lean/NeuraleseVerify/KoopmanMFG.lean",
+      "target": "file:crates/koopman-core/src/koopman_edmd.rs",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:lean/NeuraleseVerify/KoopmanMFG.lean",
+      "target": "file:crates/koopman-core/src/mean_field_games.rs",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:paper/main_koopman_neuralese.tex",
+      "target": "file:crates/koopman-core/src/koopman_edmd.rs",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:paper/main_koopman_neuralese.tex",
+      "target": "file:crates/koopman-core/src/mean_field_games.rs",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:CITATION.cff",
+      "target": "file:paper/main_koopman_neuralese.tex",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:crates/koopman-cli/src/main.rs",
+      "target": "function:crates/koopman-cli/src/main.rs:run_verification",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/koopman-cli/src/main.rs",
+      "target": "function:crates/koopman-cli/src/main.rs:main",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/render_koopman_telemetry.py",
+      "target": "function:scripts/render_koopman_telemetry.py:load_font",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:scripts/render_koopman_telemetry.py",
+      "target": "function:scripts/render_koopman_telemetry.py:render_banner",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:wasm/koopman_kernels.c",
+      "target": "function:wasm/koopman_kernels.c:wasm_koopman_lift9",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:wasm/koopman_kernels.c",
+      "target": "function:wasm/koopman_kernels.c:wasm_koopman_step9",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:crates/koopman-core/src/lib.rs",
+      "target": "file:crates/koopman-core/src/koopman_edmd.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:crates/koopman-core/src/lib.rs",
+      "target": "file:crates/koopman-core/src/mean_field_games.rs",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer:core-rust",
+      "name": "Tầng lõi Rust (Koopman & MFG)",
+      "description": "Cài đặt EDMD chín observable, giải trò chơi Nash trường trung bình Lasry–Lions và CLI sinh báo cáo telemetry cho benchmark.",
+      "nodeIds": [
+        "file:crates/koopman-core/src/lib.rs",
+        "file:crates/koopman-core/src/koopman_edmd.rs",
+        "file:crates/koopman-core/src/mean_field_games.rs",
+        "file:crates/koopman-cli/src/main.rs"
+      ]
+    },
+    {
+      "id": "layer:lean-verification",
+      "name": "Tầng xác minh Lean 4",
+      "description": "Hình thức hóa và chứng minh các tính chất đại số của toán tử Koopman, EDMD, chính sách Boltzmann và bảo toàn Fokker–Planck bằng Lean 4 không phụ thuộc Mathlib.",
+      "nodeIds": [
+        "file:lean/NeuraleseVerify.lean",
+        "file:lean/NeuraleseVerify/Basic.lean",
+        "file:lean/NeuraleseVerify/KoopmanMFG.lean",
+        "document:lean/README.md",
+        "config:lean/lakefile.toml",
+        "config:lean/lake-manifest.json"
+      ]
+    },
+    {
+      "id": "layer:web-studio",
+      "name": "Studio WebAssembly & trang giải thích",
+      "description": "Kernel C biên dịch sang WebAssembly SIMD128 cùng trang studio tương tác và trang giải thích song ngữ về EDMD và trò chơi trường trung bình.",
+      "nodeIds": [
+        "file:docs/index.html",
+        "file:docs/explained.html",
+        "file:docs/koopman_kernels.wasm",
+        "file:wasm/koopman_kernels.c"
+      ]
+    },
+    {
+      "id": "layer:research-telemetry",
+      "name": "Nghiên cứu & telemetry",
+      "description": "Bản thảo LaTeX, dữ liệu telemetry đã sinh và script Python vẽ hình minh họa kết quả benchmark EDMD và Nash trường trung bình.",
+      "nodeIds": [
+        "file:paper/main_koopman_neuralese.tex",
+        "config:artifacts/koopman_telemetry.json",
+        "file:scripts/render_koopman_telemetry.py"
+      ]
+    },
+    {
+      "id": "layer:ci-cd",
+      "name": "CI/CD & phát hành",
+      "description": "Quy trình GitHub Actions chạy kiểm thử, đối chiếu telemetry chống drift, biên dịch bài báo PDF và phát hành binary đa nền tảng cùng WASM lên release.",
+      "nodeIds": [
+        "pipeline:.github/workflows/ci.yml",
+        "pipeline:.github/workflows/release_matrix_and_pdf.yml"
+      ]
+    },
+    {
+      "id": "layer:configuration",
+      "name": "Cấu hình build",
+      "description": "Các tệp workspace và gói Cargo khai báo hai crate koopman-core, koopman-cli và hồ sơ release tối ưu LTO.",
+      "nodeIds": [
+        "config:Cargo.toml",
+        "config:crates/koopman-core/Cargo.toml",
+        "config:crates/koopman-cli/Cargo.toml"
+      ]
+    },
+    {
+      "id": "layer:documentation",
+      "name": "Tài liệu & siêu dữ liệu công bố",
+      "description": "Tài liệu tổng quan dự án cùng siêu dữ liệu trích dẫn, lưu trữ Zenodo và CodeMeta cho phiên bản phát hành v1.0.0.",
+      "nodeIds": [
+        "document:README.md",
+        "file:CITATION.cff",
+        "config:.zenodo.json",
+        "config:codemeta.json"
+      ]
+    }
+  ],
+  "tour": [
+    {
+      "order": 1,
+      "title": "Tổng quan dự án",
+      "description": "README.md giới thiệu mục tiêu của Koopman-Neuralese: một bộ benchmark và studio mô hình hóa toán học cho Finite Koopman EDMD với chín observable và trò chơi mean-field Nash kiểu Lasry–Lions trên fixture định tuyến bảy trạng thái. Tài liệu cũng nêu rõ phạm vi là mô hình hình thức trên hệ tổng hợp, kèm liên kết tới studio WebAssembly, DOI Zenodo và các giới hạn của kết quả. Đây là điểm xuất phát để nắm bức tranh tổng thể trước khi đi vào từng tầng mã nguồn.",
+      "nodeIds": [
+        "document:README.md"
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Cấu hình workspace Cargo",
+      "description": "Cargo.toml ở gốc khai báo workspace gồm hai crate koopman-core và koopman-cli, đồng thời bật hồ sơ release tối ưu mạnh với LTO và một đơn vị sinh mã. Hai tệp Cargo.toml của từng crate cho thấy koopman-core là thư viện không phụ thuộc crate ngoài, còn koopman-cli trỏ tới main.rs và phụ thuộc koopman-core theo đường dẫn cục bộ. Cấu trúc này giải thích vì sao toàn bộ lõi toán học có thể biên dịch và kiểm thử mà không cần mạng.",
+      "nodeIds": [
+        "config:Cargo.toml",
+        "config:crates/koopman-core/Cargo.toml",
+        "config:crates/koopman-cli/Cargo.toml"
+      ],
+      "languageLesson": "Cargo workspace cho phép nhiều crate dùng chung một tệp Cargo.lock và hồ sơ build. Tùy chọn lto = true và codegen-units = 1 hy sinh thời gian biên dịch để tối ưu hiệu năng chạy — phù hợp với binary benchmark tính toán nặng."
+    },
+    {
+      "order": 3,
+      "title": "Điểm vào CLI & báo cáo telemetry",
+      "description": "main.rs là điểm vào của binary koopman-cli: nó chạy benchmark Koopman EDMD và giải trò chơi Nash trường trung bình, sau đó định dạng kết quả thành báo cáo JSON telemetry và ghi ra thư mục đích. Tệp phụ thuộc trực tiếp vào hai module lõi koopman_edmd.rs và mean_field_games.rs, nên đây là bản đồ thu nhỏ của toàn bộ luồng tính toán. CI cũng gọi CLI này để sinh telemetry phục vụ kiểm tra chống drift ở các bước sau.",
+      "nodeIds": [
+        "file:crates/koopman-cli/src/main.rs"
+      ]
+    },
+    {
+      "order": 4,
+      "title": "Lõi Rust & EDMD chín observable",
+      "description": "lib.rs là cửa ngõ của crate koopman-core, khai báo và tái xuất hai module koopman_edmd và mean_field_games. Module koopman_edmd cài đặt EDMD cho toán tử Koopman: nâng trạng thái ẩn hai chiều lên chín observable đa thức, giải hệ tuyến tính bằng khử Gauss có pivoting và chạy benchmark so sánh dự báo nhiều bước với linear probe kèm phát hiện bất ổn phổ. Đây là trái tim của nửa \"Finite Koopman EDMD\" trong dự án và là tệp có fan-in cao nhất trong lõi.",
+      "nodeIds": [
+        "file:crates/koopman-core/src/lib.rs",
+        "file:crates/koopman-core/src/koopman_edmd.rs"
+      ],
+      "languageLesson": "Rust dùng khai báo `pub mod` và `pub use` trong lib.rs để tạo bề mặt API công khai cho crate. Việc không dùng crate ngoài buộc mọi thao tác số học và giải tuyến tính phải tự cài đặt, đổi lại binary nhỏ và dễ xác minh."
+    },
+    {
+      "order": 5,
+      "title": "Mean-field Nash games Lasry–Lions",
+      "description": "mean_field_games.rs giải trò chơi mean-field Nash kiểu Lasry–Lions trên đồ thị định tuyến bảy trạng thái bằng cách ghép phương trình HJB chạy ngược với Fokker–Planck chạy tiến, lặp điểm bất động có giảm chấn. Kết quả được so sánh với định tuyến ích kỷ myopic để đo mức giảm tắc nghẽn, với sai số được báo cáo là độ lệch mật độ L1 trung bình theo thời gian. Cùng với koopman_edmd.rs, đây là một trong hai module mà CLI và toàn bộ hệ sinh thái tài liệu/kiểm chứng xoay quanh.",
+      "nodeIds": [
+        "file:crates/koopman-core/src/mean_field_games.rs"
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Telemetry đã sinh & hình minh họa",
+      "description": "koopman_telemetry.json lưu kết quả đã sinh của cả hai benchmark: RMSE, bán kính phổ và mức giảm tắc nghẽn, đóng vai trò artifact chuẩn mà CI đối chiếu để chặn drift. Script render_koopman_telemetry.py dùng Pillow đọc chính tệp JSON này và vẽ banner khoa học hai bảng ra assets/koopman_mfg_telemetry.png, nối dữ liệu tính toán với hình minh họa trong tài liệu. Cặp tệp này cho thấy dữ liệu telemetry vừa là đầu ra kiểm thử vừa là nguồn cho ấn phẩm.",
+      "nodeIds": [
+        "config:artifacts/koopman_telemetry.json",
+        "file:scripts/render_koopman_telemetry.py"
+      ],
+      "languageLesson": "Tách dữ liệu telemetry khỏi mã vẽ hình giúp pipeline có thể kiểm tra hồi quy trên JSON và tái tạo hình ảnh một cách độc lập. Trong JSON, việc cố định thứ tự khóa và bỏ các trường thời gian giúp so sánh artifact ổn định giữa các lần chạy."
+    },
+    {
+      "order": 7,
+      "title": "Xác minh hình thức với Lean 4",
+      "description": "Thư mục lean/ hình thức hóa lõi đại số của dự án bằng Lean 4 không cần Mathlib: lean/README.md hướng dẫn build bằng Lake, còn Basic.lean cung cấp các bổ đề hữu tỉ dùng chung trên Rat. KoopmanMFG.lean chứng minh tính tuyến tính của toán tử Koopman, định lý EDMD tuyến tính chính xác theo mọi bước, chuẩn hóa chính sách Boltzmann–Nash và bảo toàn khối lượng Fokker–Planck; NeuraleseVerify.lean gom các module, còn lakefile.toml khai báo thư viện NeuraleseVerify.",
+      "nodeIds": [
+        "document:lean/README.md",
+        "file:lean/NeuraleseVerify.lean",
+        "file:lean/NeuraleseVerify/Basic.lean",
+        "file:lean/NeuraleseVerify/KoopmanMFG.lean",
+        "config:lean/lakefile.toml"
+      ],
+      "languageLesson": "Lean 4 là ngôn ngữ chứng minh dựa trên lý thuyết kiểu phụ thuộc: mỗi định lý là một kiểu và chứng minh là một thuật ngữ có kiểu đó. Lake là hệ thống build của Lean; lakefile.toml khai báo thư viện mục tiêu để `lake build` kiểm tra toàn bộ chứng minh."
+    },
+    {
+      "order": 8,
+      "title": "Kernel C cho WebAssembly SIMD128",
+      "description": "koopman_kernels.c là mã nguồn C độc lập nhắm tới wasm32 SIMD128, xuất hai hàm thực thi nóng của Koopman: lift chín observable đa thức bậc ba và bước nhân ma trận 9×9. Tệp wasm/koopman_kernels.wasm là module đã biên dịch từ nguồn này, được trang studio tải về để mô phỏng ngay trong trình duyệt. Đây là con đường song song với lõi Rust, dùng C thay vì Rust cho phần chạy in-browser.",
+      "nodeIds": [
+        "file:wasm/koopman_kernels.c",
+        "file:docs/koopman_kernels.wasm"
+      ],
+      "languageLesson": "WebAssembly SIMD128 xử lý bốn số f32 mỗi lệnh (128 bit) nên rất hợp với phép nhân ma trận nhỏ và tính đa thức. Hàm xuất khẩu được đánh dấu bằng thuộc tính export trong C để JavaScript gọi trực tiếp qua WebAssembly API."
+    },
+    {
+      "order": 9,
+      "title": "Studio tương tác & trang giải thích",
+      "description": "docs/index.html là studio HTML tương tác mô phỏng trực tiếp EDMD chín observable và định tuyến mật độ bảy trạng thái, tải kernel WASM SIMD128 ở bước trước và vẽ biểu đồ trên canvas. docs/explained.html là trang giải thích song ngữ Anh–Việt về lý thuyết Koopman EDMD, phát hiện bất ổn phổ và trò chơi trường trung bình Lasry–Lions, kèm số đo kiểm chứng và các điểm yếu đã biết. Hai trang liên kết với nhau và cùng trỏ về hai module lõi Rust để bảo đảm nội dung giải thích khớp với cài đặt.",
+      "nodeIds": [
+        "file:docs/index.html",
+        "file:docs/explained.html"
+      ]
+    },
+    {
+      "order": 10,
+      "title": "Bài báo LaTeX & siêu dữ liệu công bố",
+      "description": "main_koopman_neuralese.tex là bản thảo LaTeX mô tả hai fixture EDMD chín observable và định tuyến trường trung bình bảy trạng thái, kèm bảng số liệu và hình telemetry; nó được gắn siêu dữ liệu trích dẫn qua CITATION.cff. Các tệp .zenodo.json và codemeta.json ở gốc dự án mô tả phiên bản v1.0.0, giấy phép MIT, tác giả và DOI Zenodo theo chuẩn lưu trữ/codemeta, toàn bộ liên kết tới README. Cụm tệp này cho thấy dự án được đóng gói như một ấn phẩm khoa học có thể trích dẫn.",
+      "nodeIds": [
+        "file:paper/main_koopman_neuralese.tex",
+        "file:CITATION.cff",
+        "config:.zenodo.json",
+        "config:codemeta.json"
+      ],
+      "languageLesson": "CFF (Citation File Format) là YAML chuẩn hóa thông tin trích dẫn cho phần mềm, còn CodeMeta và Zenodo mô tả cùng đối tượng phát hành theo các chuẩn khác nhau. Giữ các trường như phiên bản, giấy phép và DOI đồng nhất giữa chúng giúp công cụ trích dẫn và kho lưu trữ đọc đúng metadata."
+    },
+    {
+      "order": 11,
+      "title": "CI kiểm thử & chống drift",
+      "description": "ci.yml chạy toàn bộ kiểm thử Rust không phụ thuộc crate ngoài cho EDMD Koopman và mean-field Nash, sau đó gọi koopman-cli verify-all để tạo telemetry. Bước kiểm tra Python đối chiếu artifact telemetry đã commit nhằm chặn drift, bỏ qua trường thời gian và dùng dung sai tương đối 1e-4 cùng tuyệt đối 1e-6. Đây là cơ chế bảo đảm kết quả trong README, bài báo và trang giải thích luôn khớp với mã nguồn hiện tại.",
+      "nodeIds": [
+        "pipeline:.github/workflows/ci.yml"
+      ],
+      "languageLesson": "GitHub Actions mô tả pipeline bằng YAML với các khóa on (trigger), jobs (các nhóm việc chạy song song) và steps (các bước tuần tự). So sánh giá trị số bằng dung sai thay vì khớp chuỗi tuyệt đối giúp kiểm thử số học ổn định qua các nền tảng."
+    },
+    {
+      "order": 12,
+      "title": "Phát hành đa nền tảng & PDF",
+      "description": "release_matrix_and_pdf.yml gồm hai job: biên dịch bài báo LaTeX bằng Tectonic để tạo PDF, rồi đính kèm PDF cùng kernel WASM SIMD vào GitHub Release. Job còn lại build binary koopman-cli gốc cho Linux x86_64, macOS ARM64 và Windows x86_64 theo ma trận rồi upload lên cùng release. Bước cuối này khép lại vòng đời phát triển: từ lõi Rust và Lean, qua kiểm thử CI, đến bản phát hành có thể tải về và chạy trên nhiều hệ điều hành.",
+      "nodeIds": [
+        "pipeline:.github/workflows/release_matrix_and_pdf.yml"
+      ]
+    }
+  ]
+}

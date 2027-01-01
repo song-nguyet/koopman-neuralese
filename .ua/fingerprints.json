@@ -1,0 +1,592 @@
+{
+  "version": "1.0.0",
+  "analysisPolicy": "raw-bytes-v3",
+  "gitCommitHash": "3f1636cd98c2802612e240179ba80556b1895023",
+  "generatedAt": "2027-01-01T04:26:59.501Z",
+  "files": {
+    ".github/workflows/ci.yml": {
+      "filePath": ".github/workflows/ci.yml",
+      "contentHash": "cfe15f41d21440363c42f7842a82357f9ad839d9e610ab7cea625515a1cf35d8",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 80,
+      "hasStructuralAnalysis": false
+    },
+    ".github/workflows/release_matrix_and_pdf.yml": {
+      "filePath": ".github/workflows/release_matrix_and_pdf.yml",
+      "contentHash": "7e169023395a6f1a28ead382632f205ead355b5b397ae61f89da69b0ace44b44",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 80,
+      "hasStructuralAnalysis": false
+    },
+    ".zenodo.json": {
+      "filePath": ".zenodo.json",
+      "contentHash": "53304973cbe3def760845c6b6487c328eb6d2d913945618addccd73ad767c72b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 35,
+      "hasStructuralAnalysis": false
+    },
+    "CITATION.cff": {
+      "filePath": "CITATION.cff",
+      "contentHash": "7bae64fc03fe9efeae53242b7ca394408613041e8d9db5c3bde46b7c0cf896f2",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 19,
+      "hasStructuralAnalysis": false
+    },
+    "Cargo.toml": {
+      "filePath": "Cargo.toml",
+      "contentHash": "60f3dbf11941973d4696b639400db5a712925d9eb3940787b8d53e9374d3c7f1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 12,
+      "hasStructuralAnalysis": false
+    },
+    "README.md": {
+      "filePath": "README.md",
+      "contentHash": "8193ba0c81a1b4f1432c77f16bd089df3f382a241041243a615d1fd697b783d9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 55,
+      "hasStructuralAnalysis": false
+    },
+    "artifacts/koopman_telemetry.json": {
+      "filePath": "artifacts/koopman_telemetry.json",
+      "contentHash": "c85f3e52c0beaa51b6d8b4325c76821c89e91f05068b990d3aab79adcd4cf4fc",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 29,
+      "hasStructuralAnalysis": false
+    },
+    "codemeta.json": {
+      "filePath": "codemeta.json",
+      "contentHash": "2ccca010da884a034d087ffe90c02eaf16ae42054f024ea12eb36363c1434a84",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 36,
+      "hasStructuralAnalysis": false
+    },
+    "crates/koopman-cli/Cargo.toml": {
+      "filePath": "crates/koopman-cli/Cargo.toml",
+      "contentHash": "587b0d7061aa356b566fca65cc1461eb0caf9f605fda99af61703cbb67a41e69",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 14,
+      "hasStructuralAnalysis": false
+    },
+    "crates/koopman-cli/src/main.rs": {
+      "filePath": "crates/koopman-cli/src/main.rs",
+      "contentHash": "94316de109981375d2b2b2ee137ba36bfc5c3c28d68eb36639df794b71e67ed1",
+      "functions": [
+        {
+          "name": "run_verification",
+          "owner": "",
+          "params": [
+            "out_dir"
+          ],
+          "returnType": "Result<(), String>",
+          "exported": false,
+          "lineCount": 35
+        },
+        {
+          "name": "main",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 11
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "std",
+          "specifiers": [
+            "env"
+          ]
+        },
+        {
+          "source": "std",
+          "specifiers": [
+            "fs"
+          ]
+        },
+        {
+          "source": "std::path",
+          "specifiers": [
+            "PathBuf"
+          ]
+        },
+        {
+          "source": "std::time",
+          "specifiers": [
+            "Instant"
+          ]
+        },
+        {
+          "source": "koopman_core::koopman_edmd",
+          "specifiers": [
+            "run_koopman_vs_linear_benchmark"
+          ]
+        },
+        {
+          "source": "koopman_core::mean_field_games",
+          "specifiers": [
+            "solve_lasry_lions_mfg"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 56,
+      "hasStructuralAnalysis": true
+    },
+    "crates/koopman-core/Cargo.toml": {
+      "filePath": "crates/koopman-core/Cargo.toml",
+      "contentHash": "5edaf765604c59c86c98a2f769c6266e919fff426b3f51fae7fc4e144e2c1019",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 10,
+      "hasStructuralAnalysis": false
+    },
+    "crates/koopman-core/src/koopman_edmd.rs": {
+      "filePath": "crates/koopman-core/src/koopman_edmd.rs",
+      "contentHash": "79013c61436d795c9dcb7026b2797989395163270a4c66607609c3b3d74e6454",
+      "functions": [
+        {
+          "name": "lift_observables_2d",
+          "owner": "",
+          "params": [
+            "x1",
+            "x2"
+          ],
+          "returnType": "[f64; 9]",
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "solve_linear_system",
+          "owner": "",
+          "params": [
+            "m",
+            "b",
+            "n",
+            "nrhs"
+          ],
+          "returnType": "Vec<f64>",
+          "exported": true,
+          "lineCount": 55
+        },
+        {
+          "name": "step_nonlinear_latent_manifold",
+          "owner": "",
+          "params": [
+            "x1",
+            "x2",
+            "mu",
+            "lam",
+            "gamma"
+          ],
+          "returnType": "(f64, f64)",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "estimate_spectral_radius",
+          "owner": "",
+          "params": [
+            "mat",
+            "m"
+          ],
+          "returnType": "f64",
+          "exported": false,
+          "lineCount": 20
+        },
+        {
+          "name": "run_koopman_vs_linear_benchmark",
+          "owner": "",
+          "params": [],
+          "returnType": "KoopmanBenchmarkReport",
+          "exported": true,
+          "lineCount": 127
+        },
+        {
+          "name": "test_koopman_edmd_crushes_linear_probe_on_nonlinear_manifold",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 15
+        }
+      ],
+      "classes": [
+        {
+          "name": "KoopmanBenchmarkReport",
+          "methods": [],
+          "properties": [
+            "observable_dim",
+            "training_pairs",
+            "rollout_horizon",
+            "linear_probe_rmse",
+            "koopman_edmd_rmse",
+            "precision_gain_x",
+            "dominant_spectral_radius",
+            "instability_bifurcation_detected"
+          ],
+          "exported": true,
+          "lineCount": 10
+        }
+      ],
+      "imports": [
+        {
+          "source": "",
+          "specifiers": [
+            "*"
+          ]
+        }
+      ],
+      "exports": [
+        "KoopmanBenchmarkReport",
+        "lift_observables_2d",
+        "solve_linear_system",
+        "step_nonlinear_latent_manifold",
+        "run_koopman_vs_linear_benchmark"
+      ],
+      "totalLines": 280,
+      "hasStructuralAnalysis": true
+    },
+    "crates/koopman-core/src/lib.rs": {
+      "filePath": "crates/koopman-core/src/lib.rs",
+      "contentHash": "609eff9415eb2fd97ed04a1056bafe16c398d1f39e06f72bfa0b9bf52d24b9dc",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3,
+      "hasStructuralAnalysis": true
+    },
+    "crates/koopman-core/src/mean_field_games.rs": {
+      "filePath": "crates/koopman-core/src/mean_field_games.rs",
+      "contentHash": "a81cb554dfdc9aebfa6a0324f67528402271b44be24f0e2fd5bb3f44e2900773",
+      "functions": [
+        {
+          "name": "logsumexp",
+          "owner": "",
+          "params": [
+            "vals"
+          ],
+          "returnType": "f64",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "allowed_transitions",
+          "owner": "",
+          "params": [
+            "s"
+          ],
+          "returnType": "&'static [(usize, f64)]",
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "state_congestion_cost",
+          "owner": "",
+          "params": [
+            "s",
+            "rho_s"
+          ],
+          "returnType": "f64",
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "terminal_cost",
+          "owner": "",
+          "params": [
+            "s"
+          ],
+          "returnType": "f64",
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "solve_hjb_and_forward_fp",
+          "owner": "",
+          "params": [
+            "rho",
+            "num_s",
+            "horizon",
+            "beta"
+          ],
+          "returnType": "(f64, Vec<f64>, f64)",
+          "exported": false,
+          "lineCount": 58
+        },
+        {
+          "name": "solve_lasry_lions_mfg",
+          "owner": "",
+          "params": [],
+          "returnType": "MeanFieldGameReport",
+          "exported": true,
+          "lineCount": 64
+        },
+        {
+          "name": "test_lasry_lions_mfg_converges_to_nash_and_eliminates_bottleneck_collapse",
+          "owner": "",
+          "params": [],
+          "exported": false,
+          "lineCount": 20
+        }
+      ],
+      "classes": [
+        {
+          "name": "MeanFieldGameReport",
+          "methods": [],
+          "properties": [
+            "num_states",
+            "horizon_t",
+            "fixed_point_iters",
+            "nash_exploitability",
+            "max_population_mass_err",
+            "selfish_myopic_peak_congestion",
+            "mfg_nash_peak_congestion",
+            "congestion_reduction_pct",
+            "selfish_social_cost",
+            "mfg_nash_social_cost"
+          ],
+          "exported": true,
+          "lineCount": 12
+        }
+      ],
+      "imports": [
+        {
+          "source": "",
+          "specifiers": [
+            "*"
+          ]
+        }
+      ],
+      "exports": [
+        "MeanFieldGameReport",
+        "solve_lasry_lions_mfg"
+      ],
+      "totalLines": 223,
+      "hasStructuralAnalysis": true
+    },
+    "docs/explained.html": {
+      "filePath": "docs/explained.html",
+      "contentHash": "4886e565189a09c2bb39488193dc73add5f12223aaed3b8f8f5fc2aaeb52559c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 208,
+      "hasStructuralAnalysis": false
+    },
+    "docs/index.html": {
+      "filePath": "docs/index.html",
+      "contentHash": "993bb60bdd7b0c3f766811c15afef7bda805b5317bcbe96db7b2f7d974da96c7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 363,
+      "hasStructuralAnalysis": false
+    },
+    "docs/koopman_kernels.wasm": {
+      "filePath": "docs/koopman_kernels.wasm",
+      "contentHash": "cd66e0ec280c30ac65ddb4d167bd275091bb897262a465dd405af52d306c84aa",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 6,
+      "hasStructuralAnalysis": false
+    },
+    "lean/NeuraleseVerify.lean": {
+      "filePath": "lean/NeuraleseVerify.lean",
+      "contentHash": "c9ed19189a5725b8f0011ca29fb7a378a675c8f69293d490b77c5a5e75225a00",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3,
+      "hasStructuralAnalysis": false
+    },
+    "lean/NeuraleseVerify/Basic.lean": {
+      "filePath": "lean/NeuraleseVerify/Basic.lean",
+      "contentHash": "251509456e776a47470590d711d23d80d91ddafc0168cc429d2cb350f278ce41",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 47,
+      "hasStructuralAnalysis": false
+    },
+    "lean/NeuraleseVerify/KoopmanMFG.lean": {
+      "filePath": "lean/NeuraleseVerify/KoopmanMFG.lean",
+      "contentHash": "870051395baf2992a24e092fa4463fdfba530d4767c45968465af96cc4863bdf",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 117,
+      "hasStructuralAnalysis": false
+    },
+    "lean/README.md": {
+      "filePath": "lean/README.md",
+      "contentHash": "bc4f436991ece90f4c5f830c3371df74f323233ae852e5cd18774225139d2e18",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 30,
+      "hasStructuralAnalysis": false
+    },
+    "lean/lake-manifest.json": {
+      "filePath": "lean/lake-manifest.json",
+      "contentHash": "b270ab247941e16b598d50f572cd294ff759752e73c65f5a75f50d4c13a8ac5e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 7,
+      "hasStructuralAnalysis": false
+    },
+    "lean/lakefile.toml": {
+      "filePath": "lean/lakefile.toml",
+      "contentHash": "3754a030b8dc4ccf920251a2a358a3caea0f018e64ec953cdc8acbe020318348",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 6,
+      "hasStructuralAnalysis": false
+    },
+    "paper/main_koopman_neuralese.tex": {
+      "filePath": "paper/main_koopman_neuralese.tex",
+      "contentHash": "84e09057d6dbc62ada17276679341fc9b51d5e7f8014845594d67141944f0c2d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 58,
+      "hasStructuralAnalysis": false
+    },
+    "scripts/render_koopman_telemetry.py": {
+      "filePath": "scripts/render_koopman_telemetry.py",
+      "contentHash": "5d0a03dcad31f2ebe8b1d41df146c74a09dcadec2ee4c9d8841a3f8a0ff03c2a",
+      "functions": [
+        {
+          "name": "load_font",
+          "params": [
+            "path",
+            "size"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "render_banner",
+          "params": [],
+          "returnType": "None",
+          "exported": true,
+          "lineCount": 71
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "json",
+          "specifiers": [
+            "json"
+          ]
+        },
+        {
+          "source": "math",
+          "specifiers": [
+            "math"
+          ]
+        },
+        {
+          "source": "os",
+          "specifiers": [
+            "os"
+          ]
+        },
+        {
+          "source": "PIL",
+          "specifiers": [
+            "Image",
+            "ImageDraw",
+            "ImageFont"
+          ]
+        }
+      ],
+      "exports": [
+        "load_font",
+        "render_banner"
+      ],
+      "totalLines": 91,
+      "hasStructuralAnalysis": true
+    },
+    "wasm/koopman_kernels.c": {
+      "filePath": "wasm/koopman_kernels.c",
+      "contentHash": "653290841cb389aa09ede2b52564920ec08a1987a3b76d1317e3434f4acde823",
+      "functions": [
+        {
+          "name": "wasm_koopman_lift9",
+          "owner": "",
+          "params": [
+            "x1",
+            "x2",
+            "out9"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "wasm_koopman_step9",
+          "owner": "",
+          "params": [
+            "k_mat",
+            "psi_in",
+            "psi_out"
+          ],
+          "returnType": "void",
+          "exported": true,
+          "lineCount": 9
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "wasm_koopman_lift9",
+        "wasm_koopman_step9"
+      ],
+      "totalLines": 27,
+      "hasStructuralAnalysis": true
+    }
+  }
+}

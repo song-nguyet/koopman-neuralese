@@ -1,0 +1,1152 @@
+{
+  "version": 1,
+  "generatedAt": "2027-01-01T04:33:32Z",
+  "files": {
+    "README.md": {
+      "overview": "Trang giới thiệu cấp dự án của Koopman-Neuralese: nêu mục tiêu (benchmark EDMD chín observable và trò chơi mean-field Nash trên fixture tổng hợp), badge trạng thái CI/WASM/Zenodo, hình telemetry và liên kết tới studio trực tuyến. Tài liệu đóng vai trò điểm vào của tour bước 1, đồng thời tự giới hạn phạm vi kết quả: đây là mô hình hình thức trên hệ tổng hợp, không phải bằng chứng thực nghiệm về neuralese.",
+      "sections": [
+        {
+          "title": "Tiêu đề và liên kết giải thích",
+          "lineRange": [
+            1,
+            6
+          ],
+          "explanation": "Dòng tiêu đề đặt tên hai trụ cột của repo: **Finite Koopman EDMD** và **Mean-Field Routing Benchmarks**. Khối blockquote ngay sau đó trỏ tới trang giải thích song ngữ Anh–Việt trên GitHub Pages và DOI Zenodo `10.5281/zenodo.25467773` cho phiên bản `1.0.0`. Việc đặt DOI ngay đầu README cho thấy repo được đóng gói như một ấn phẩm có thể trích dẫn, không chỉ là mã nguồn.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Badge trạng thái và hình telemetry",
+          "lineRange": [
+            8,
+            25
+          ],
+          "explanation": "Các badge SVG tóm tắt trạng thái CI (`ci.yml`), studio WASM SIMD trực tuyến, bản phát hành `v1.0.0`, tính chất **zero external crates** của lõi Rust và giấy phép MIT. Bức ảnh `assets/koopman_mfg_telemetry.png` chính là đầu ra của `scripts/render_koopman_telemetry.py`, nên hình minh họa luôn được tái tạo từ dữ liệu telemetry thật thay vì vẽ tay. Khối caption củng cố thông điệp cốt lõi: chín observable EDMD và fixture định tuyến bảy trạng thái.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Hệ sinh thái và tuyên bố bằng chứng",
+          "lineRange": [
+            27,
+            34
+          ],
+          "explanation": "Danh sách sáu repository mô tả vị trí của dự án trong hệ sinh thái \"Post-Language Scientific AI\" (đây là Part VI). Quan trọng hơn là dòng **Evidence status**: số lần tái lập độc lập là `0` tại ngày 2026-12-16, và repo tự nhận là *formal-model studio* trên hệ tổng hợp. Đây là thiết kế trung thực có chủ ý — tách rời \"mô hình hình thức\" khỏi \"bằng chứng thực nghiệm\".",
+          "tourOrder": 1
+        },
+        {
+          "title": "Mô tả hai engine toán học",
+          "lineRange": [
+            38,
+            43
+          ],
+          "explanation": "Phần này ánh xạ trực tiếp tới hai module lõi: `koopman_edmd.rs` (toán tử `9 × 9` fit trên hệ động lực bậc hai, RMSE khoảng `1.3e-11` so với `0.3911` của baseline tuyến tính hai trạng thái) và `mean_field_games.rs` (HJB ngược + Fokker–Planck tiến trên đồ thị bảy trạng thái, bốn bước thời gian). Cả hai mục đều ghi rõ **giới hạn**: kết quả EDMD phụ thuộc fixture và bộ observable đã chọn, còn `nash_exploitability_residual` thực chất là độ lệch mật độ L1 trung bình theo thời gian, không phải payoff regret. Cách hành văn này là bài học về việc đặt đúng tên cho đại lượng đo.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Giải thích tiếng Việt và giấy phép",
+          "lineRange": [
+            47,
+            54
+          ],
+          "explanation": "Bản tóm tắt tiếng Việt nhắc lại ba con số then chốt (giảm RMSE, giảm tắc nghẽn `86.18%`, sai số `3.25e-7`) kèm cảnh báo về phạm vi áp dụng. Dòng cuối khai báo giấy phép MIT, khớp với trường `license` trong hai `Cargo.toml` và metadata trong `.zenodo.json`/`codemeta.json`.",
+          "tourOrder": 1
+        }
+      ]
+    },
+    "Cargo.toml": {
+      "overview": "Manifest workspace ở gốc repo, khai báo hai crate thành viên `koopman-core` và `koopman-cli` cùng hồ sơ release tối ưu mạnh. Đây là bước 2 của tour: nó giải thích vì sao toàn bộ lõi toán học có thể biên dịch và kiểm thử bằng một lệnh `cargo test` mà không cần mạng.",
+      "sections": [
+        {
+          "title": "Khai báo workspace",
+          "lineRange": [
+            1,
+            6
+          ],
+          "explanation": "`[workspace]` gộp hai crate dưới một `Cargo.lock` và một thư mục `target/` chung. `resolver = \"2\"` chọn thuật toán phân giải phụ thuộc theo từng mục tiêu build (feature unification chính xác hơn resolver v1). Danh sách `members` nêu rõ cấu trúc hai tầng: thư viện lõi và binary CLI.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Hồ sơ release tối ưu",
+          "lineRange": [
+            8,
+            11
+          ],
+          "explanation": "`opt-level = 3` bật tối ưu tối đa, `lto = true` cho phép tối ưu liên module (đặc biệt quan trọng vì vòng lặp ma trận nằm trong `koopman-core` còn bị gọi từ binary ở crate khác), và `codegen-units = 1` gộp toàn bộ mã vào một đơn vị sinh mã để inlining triệt để. Đánh đổi là thời gian biên dịch lâu hơn nhiều — hợp lý với một binary benchmark tính toán nặng.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "crates/koopman-core/Cargo.toml": {
+      "overview": "Manifest của crate thư viện `koopman-core` — trái tim toán học của dự án. Phần quan trọng nhất là điều *không* có trong tệp: một mục `[dependencies]` hoàn toàn trống, tức lõi không phụ thuộc bất kỳ crate bên ngoài nào.",
+      "sections": [
+        {
+          "title": "Metadata crate và mục tiêu lib",
+          "lineRange": [
+            1,
+            9
+          ],
+          "explanation": "`edition = \"2021\"` chọn thời kỳ Rust hiện đại; mục `[lib]` chỉ định rõ `src/lib.rs` là gốc thư viện. Tên crate dùng dấu gạch nối (`koopman-core`) nhưng khi `use` trong Rust phải viết `koopman_core` — chi tiết dễ vấp với người mới. Sự vắng mặt của `[dependencies]` là quyết định thiết kế then chốt: mọi phép khử Gauss, log-sum-exp và power iteration đều phải tự cài đặt, đổi lại build tất định và dễ kiểm chứng.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "crates/koopman-cli/Cargo.toml": {
+      "overview": "Manifest của binary `koopman-cli`, tầng thực thi mỏng bọc quanh `koopman-core`. Tệp xác nhận quan hệ phụ thuộc một chiều: CLI phụ thuộc lõi theo đường dẫn cục bộ, lõi không biết gì về CLI.",
+      "sections": [
+        {
+          "title": "Metadata và khai báo binary",
+          "lineRange": [
+            1,
+            10
+          ],
+          "explanation": "Mô tả gói nhắc lại hai engine toán học, trong khi mục `[[bin]]` đặt tên binary là `koopman-cli` và trỏ tới `src/main.rs`. Việc đặt tên binary trùng tên crate không bắt buộc nhưng giúp lệnh `cargo run -p koopman-cli` và đường dẫn thực thi sau khi build trở nên dễ đoán.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Phụ thuộc cục bộ duy nhất",
+          "lineRange": [
+            12,
+            13
+          ],
+          "explanation": "`koopman-core = { path = \"../koopman-core\" }` là phụ thuộc duy nhất của CLI. Dùng `path` thay vì version từ crates.io nghĩa là hai crate luôn được build cùng nhau trong workspace và không bao giờ lệch phiên bản. Một lần nữa, không có crate bên thứ ba nào — kể cả `clap` hay `serde_json` — vì báo cáo JSON được định dạng bằng `format!`.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "crates/koopman-cli/src/main.rs": {
+      "overview": "Điểm vào của binary `koopman-cli`: gọi lần lượt hai benchmark của lõi, đo thời gian chạy, định dạng kết quả thành JSON telemetry và ghi ra `artifacts/koopman_telemetry.json`. Đây là bước 3 của tour và là bản đồ thu nhỏ của toàn bộ luồng tính toán — CI cũng chạy đúng binary này để kiểm tra chống drift.",
+      "sections": [
+        {
+          "title": "Import và điểm nối với lõi",
+          "lineRange": [
+            1,
+            7
+          ],
+          "explanation": "Bốn import từ thư viện chuẩn (`env`, `fs`, `PathBuf`, `Instant`) cộng hai hàm từ `koopman_core`. Chú ý dấu gạch dưới: crate tên `koopman-core` nhưng được `use` là `koopman_core`. Chỉ hai hàm lõi được nhập, cho thấy CLI cố ý không chạm vào chi tiết bên trong của thuật toán.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Hàm run_verification: chạy benchmark",
+          "lineRange": [
+            9,
+            15
+          ],
+          "explanation": "Hàm nhận `PathBuf` và trả `Result<(), String>` — dùng `String` làm kiểu lỗi thay vì `std::io::Error` để không phải kéo theo crate như `thiserror`. `create_dir_all` chạy trước nên thư mục đích được tạo idempotent (không lỗi nếu đã tồn tại). Đồng hồ `Instant` bọc cả hai benchmark, và thời gian được đổi sang millisecond ngay tại đây.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Định dạng báo cáo JSON",
+          "lineRange": [
+            17,
+            38
+          ],
+          "explanation": "Đây là đoạn đáng học nhất của tệp: JSON được dựng bằng một chuỗi `format!` khổng lồ với các tham số định vị theo thứ tự. Mỗi trường có định dạng riêng — `{:.12}` cho RMSE của Koopman (cực nhỏ), `{:.10}` cho residual, `{:.14}` cho sai số bảo toàn khối lượng, `{:.5}` cho các con số congestion. Chọn chữ số thập phân theo độ lớn của đại lượng là cách giữ artifact ổn định giữa các lần chạy. `claim_scope` ghi rõ phạm vi tổng hợp, và `continuum_agent_scale` nói rõ mô hình dùng *mật độ chuẩn hóa không có tác tử riêng lẻ* thay vì mô phỏng. Lưu ý `nash_exploitability_residual` được điền từ `mfg.nash_exploitability` — một tên trường kế thừa lịch sử.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Ghi tệp và in kết quả",
+          "lineRange": [
+            40,
+            43
+          ],
+          "explanation": "Báo cáo vừa được ghi xuống `koopman_telemetry.json` trong thư mục đích, vừa in ra stdout. Hai đầu ra này phục vụ hai mục đích khác nhau: tệp là artifact mà CI đối chiếu, còn stdout là phản hồi tức thời cho người chạy. Lỗi I/O được chuyển thành `String` bằng `map_err`, đồng bộ với kiểu lỗi của hàm.",
+          "tourOrder": 3
+        },
+        {
+          "title": "main và xử lý tham số",
+          "lineRange": [
+            45,
+            55
+          ],
+          "explanation": "`main` lấy tham số thứ ba (`args.get(2)`) làm thư mục đích và mặc định về `artifacts`. Vị trí `2` ngầm giả định cách gọi `koopman-cli verify-all <dir>`, tức cờ tiểu lệnh ở vị trí 1 bị bỏ qua mà không được kiểm tra — một điểm yếu đáng lưu ý với người đọc. Khi lỗi, chương trình in ra stderr và `exit(1)` để CI đánh dấu thất bại; khi thành công thì thoát ngầm với mã 0.",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "crates/koopman-core/src/lib.rs": {
+      "overview": "Gốc của crate `koopman-core`, chỉ gồm hai dòng khai báo module công khai. Tệp nhỏ nhưng là bề mặt API mà CLI, CI và các bài kiểm thử nhìn thấy — bước 4 của tour.",
+      "sections": [
+        {
+          "title": "Khai báo hai module công khai",
+          "lineRange": [
+            1,
+            2
+          ],
+          "explanation": "`pub mod` vừa khai báo module vừa mở nó ra ngoài crate, nên `koopman_core::koopman_edmd::run_koopman_vs_linear_benchmark` và `koopman_core::mean_field_games::solve_lasry_lions_mfg` trở thành hai điểm gọi duy nhất từ `koopman-cli`. Thiết kế này cố tình hẹp: các hàm phụ trợ như `solve_linear_system`, `allowed_transitions` hay `logsumexp` vẫn nằm trong module riêng, nhưng toàn bộ crate chỉ lộ đúng hai mảng chức năng — EDMD và mean-field game.",
+          "tourOrder": 4
+        }
+      ]
+    },
+    "crates/koopman-core/src/koopman_edmd.rs": {
+      "overview": "Cài đặt EDMD (Extended Dynamic Mode Decomposition) cho toán tử Koopman: nâng trạng thái ẩn hai chiều lên chín observable đa thức, fit toán tử tuyến tính `9 × 9` bằng khử Gauss có pivoting, so sánh rollout 25 bước với linear probe, và phát hiện bất ổn phổ trên một chế độ chạy trôi. Đây là trái tim của nửa \"Finite Koopman EDMD\" trong dự án (bước 4).",
+      "sections": [
+        {
+          "title": "Triết lý module và struct báo cáo",
+          "lineRange": [
+            1,
+            19
+          ],
+          "explanation": "Doc comment đầu tệp tóm gọn ý tưởng cốt lõi: hệ phi tuyến trong không gian trạng thái trở thành **tuyến tính toàn cục** trong không gian observable — `Psi(h_{t+1}) = K^T Psi(h_t)`. `KoopmanBenchmarkReport` là struct dữ liệu thuần với `#[derive(Debug, Clone)]`, chỉ chứa kết quả cuối chứ không chứa hệ số của `K`, nên CLI không thể (và không cần) truy cập ma trận thô.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Lift chín observable",
+          "lineRange": [
+            21,
+            37
+          ],
+          "explanation": "`lift_observables_2d` ánh xạ `(x1, x2)` thành `[1, x1, x2, x1², x1x2, x2², x1³, x1²x2, x2³]` — hằng số, hai bậc một, ba bậc hai, ba bậc ba. Đây chính xác là cơ sở của các đa thức bậc ≤ 3 trong hai biến. Việc tính trước `x1_sq`, `x2_sq` để tránh nhân lặp là tối ưu nhỏ nhưng có ý nghĩa vì hàm này được gọi hàng nghìn lần. Trả mảng cố định `[f64; 9]` thay vì `Vec` giúp không cấp phát trên heap trong vòng lặp nóng.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Giải hệ tuyến tính bằng khử Gauss",
+          "lineRange": [
+            39,
+            95
+          ],
+          "explanation": "`solve_linear_system` giải `M * X = B` với nhiều vế phải cùng lúc (`nrhs`) — cần thiết vì phép fit ma trận `9 × 9` thực chất là một hệ với chín vế phải. Ma trận lưu theo hàng trong một `Vec<f64>` phẳng, chỉ số `row * n + col`. **Partial pivoting** chọn phần tử lớn nhất theo cột trước khi khử để giảm sai số số học. Một chi tiết dễ bỏ sót: thay vì lỗi khi `|diag|` quá nhỏ, hàm đặt `inv_d = 0.0` — hệ gần kỳ dị sẽ lặng lẽ trả về nghiệm kém chính xác thay vì panic; đó là lý do các ma trận Gram đều được cộng thêm một ít chính quy. Nghịch đảo được tính một lần mỗi hàng rồi nhân thay vì chia lặp lại, còn vòng khử bên trong bắt đầu từ `col + 1` vì phần dưới đã bằng 0.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Hệ động lực bậc hai kiểm thử",
+          "lineRange": [
+            97,
+            104
+          ],
+          "explanation": "`step_nonlinear_latent_manifold` cài đặt hệ Brunton–Proctor–Kutz: `x1_{t+1} = mu * x1` và `x2_{t+1} = lam * (x2 - gamma * x1²) + gamma * mu² * x1²`. Đây là hệ có **đa tạp bất biến bậc hai** `x2 = gamma * x1²`, nghĩa là chín observable đa thức trên *chứa* hệ kín chính xác — vì thế EDMD có thể fit với sai số gần bằng 0. Hiểu điểm này là chìa khóa để không diễn giải sai con số RMSE ấn tượng của benchmark.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Ước lượng bán kính phổ",
+          "lineRange": [
+            106,
+            126
+          ],
+          "explanation": "`estimate_spectral_radius` dùng power iteration 45 vòng: khởi tạo vector đơn vị, lặp nhân ma trận rồi chuẩn hóa, giá trị chuẩn ở vòng cuối xấp xỉ `|lambda_max|`. Hàm private (`fn` không `pub`) vì chỉ dùng nội bộ. `.max(1e-15)` chặn chia cho 0 khi vector suy biến. 45 vòng là đủ cho ma trận `8 × 8` trong bài toán này nhưng không có kiểm tra hội tụ — nếu bạn mở rộng sang ma trận lớn hơn, nên thêm tiêu chí dừng theo `|norm - norm_prev|`.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Chuẩn bị dữ liệu và fit linear probe",
+          "lineRange": [
+            128,
+            161
+          ],
+          "explanation": "Hàm benchmark đặt ba tham số `(mu, lam, gamma) = (0.94, 0.76, 1.85)` — `mu < 1` và `lam < 1` nên quỹ đạo hội tụ ổn định. Lưới `10 × 16` trên `[-1.35, 1.35]²` sinh đúng **160 cặp** một bước, rồi baseline tuyến tính `X_next = X * W` được fit bằng cách tích lũy ma trận Gram 2 chiều và ma trận tương quan chéo trước khi giải hệ `2 × 2`. **Chi tiết quan trọng:** `g_lin` được khởi tạo bằng `1e-8` trên đường chéo (chính quy ridge) trong khi `a_lin` khởi tạo bằng 0 — tránh Gram suy biến. Không có số hạng bias hằng số, nên probe tuyến tính buộc phải đi qua gốc tọa độ, đây là một lý do phụ khiến nó thất bại trên đa tạp cong.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Fit toán tử Koopman 9×9",
+          "lineRange": [
+            163,
+            180
+          ],
+          "explanation": "Quy trình tương tự nhưng trong không gian observable: mỗi cặp `(h, h')` được lift thành `psi_0` và `psi_1`, rồi tích lũy `G[i,j] += psi_0[i] * psi_0[j]` và `A[i,j] += psi_0[i] * psi_1[j]`. Chính quy `1e-10` cộng vào đường chéo. Giải `(G + reg*I) K = A` cho ra `k_mat`. Comment dòng 179 viết rõ quy ước chỉ số: `psi_next[j] = sum_i psi_curr[i] * k_mat[i, j]`, tức `k_mat` lưu hệ số tuyến tính theo *cột biến đổi* chứ không phải theo hàng — dễ nhầm nếu bạn quen với `A x = b`.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Rollout 25 bước và tính RMSE",
+          "lineRange": [
+            182,
+            219
+          ],
+          "explanation": "Điểm kiểm thử `(1.28, -0.95)` nằm ngoài lưới huấn luyện và có độ cong cao. Ba quỹ đạo chạy song song: chân lý (gọi hệ thật), linear probe, và Koopman. **Điểm mấu chốt:** quỹ đạo Koopman tiến hóa *thuần tuyến tính trong không gian observable* (dòng 203–212) và **không** lift lại sau mỗi bước — đây chính là khác biệt bản chất so với baseline gọi lại hàm phi tuyến. Trạng thái dự báo được đọc ra bằng hai tọa độ `psi[1]`, `psi[2]` tương ứng `x1`, `x2`. RMSE chuẩn hóa theo `2 * horizon` vì mỗi bước có hai chiều.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Kiểm tra bất ổn phổ và trả báo cáo",
+          "lineRange": [
+            221,
+            257
+          ],
+          "explanation": "Chế độ bất ổn dùng `mu = 1.12 > 1.0` (hệ trôi) và fit trên **không gian con 8 chiều** — bỏ thành phần hằng `psi[0]` vì hằng số không mang thông tin động lực và sẽ gây kỳ dị. Bán kính phổ được ước lượng và ngưỡng phát hiện là `rho > 1.05`, có biên dung sai 5% thay vì so sánh trực tiếp với 1.0 để tránh dương tính giả do sai số số học. Báo cáo cuối dùng `precision_gain_x = rmse_lin / rmse_koop.max(1e-15)` — lại là một `max` chống chia cho 0, biến mẫu số thành vô cùng lớn khi Koopman hoàn hảo.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Kiểm thử tích hợp",
+          "lineRange": [
+            259,
+            279
+          ],
+          "explanation": "Test xác nhận ba tính chất: linear probe *phải* thất bại (`> 0.25`), Koopman phải gần hoàn hảo (`< 1e-6`), và hệ chạy trôi phải bị phát hiện. Các ngưỡng này khóa hành vi chống hồi quy: nếu ai đó đổi bộ observable hoặc tham số fixture làm mất tính chất đặc trưng, test sẽ gãy với thông điệp nêu cả giá trị thực tế. Đây là kiểu test \"tính chất\" thay vì \"khớp số chính xác\", hợp lý với phép tính dấu phẩy động.",
+          "tourOrder": 4
+        }
+      ]
+    },
+    "crates/koopman-core/src/mean_field_games.rs": {
+      "overview": "Giải trò chơi mean-field Nash kiểu Lasry–Lions trên đồ thị định tuyến bảy trạng thái: HJB ngược tính giá trị và chính sách Boltzmann, Fokker–Planck tiến lan truyền mật độ quần thể, lặp điểm bất động có giảm chấn, và so sánh với định tuyến ích kỷ myopic để đo mức giảm tắc nghẽn. Đây là module thứ hai của lõi (bước 5).",
+      "sections": [
+        {
+          "title": "Mô hình toán và struct báo cáo",
+          "lineRange": [
+            1,
+            26
+          ],
+          "explanation": "Doc comment định nghĩa hệ phương trình ghép cặp: HJB ngược cho `u_t(x)`, chính sách Boltzmann–Nash `pi*` và Fokker–Planck tiến cho `rho`. Ba công thức là bản rời rạc trên không gian trạng thái hữu hạn. `MeanFieldGameReport` gói mười đại lượng đo, trong đó `nash_exploitability` là **độ lệch mật độ L1** chứ không phải payoff regret — tên trường kế thừa lịch sử, README đã ghi rõ điều này.",
+          "tourOrder": 5
+        },
+        {
+          "title": "logsumexp ổn định số học",
+          "lineRange": [
+            28,
+            32
+          ],
+          "explanation": "`logsumexp` trừ đi phần tử lớn nhất `m` trước khi lấy `exp`, rồi cộng lại — kỹ thuật chuẩn để tránh tràn số khi số mũ lớn. Khởi tạo fold bằng `f64::NEG_INFINITY` xử lý đúng mảng rỗng (`m + ln(0) = -inf`), một biên ít gặp nhưng rẻ. Hàm này là xương sống của Hamilton–Jacobi–Bellman mềm, được gọi cho mỗi `(t, s)` trong mỗi lần lặp.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Đồ thị bảy trạng thái",
+          "lineRange": [
+            34,
+            50
+          ],
+          "explanation": "`allowed_transitions` mã hóa đồ thị: trạng thái 0 (nguồn) có năm lối ra, trạng thái 1 là **nút cổ chai trực tiếp** nhanh (`0.10`), các trạng thái 2–5 là bốn kênh vòng với chi phí `0.48`–`0.54`, trạng thái 6 là đích. Mỗi trạng thái trung gian có cạnh tự vòng `0.35` biểu diễn việc chờ đợi. Trả về `&'static [(usize, f64)]` tránh cấp phát hoàn toàn — các mảng literal này nằm trong vùng dữ liệu tĩnh của binary.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Hàm chi phí tắc nghẽn và chi phí cuối",
+          "lineRange": [
+            52,
+            68
+          ],
+          "explanation": "`state_congestion_cost` cho nút cổ chai hệ số `6.5 * rho` so với `1.1 * rho` của các kênh vòng — chênh gần sáu lần, đủ mạnh để chính sách Nash phải phân tán dòng chảy. Nguồn có nhiễu nhẹ `0.2 * rho`, đích được miễn phí. `terminal_cost` phạt `4.0` nếu chưa tới đích ở bước cuối — đại lượng này chính là chi phí bắt buộc để mô hình có động lực hoàn thành chuyến đi thay vì đứng yên vô hạn.",
+          "tourOrder": 5
+        },
+        {
+          "title": "HJB ngược + Fokker–Planck tiến",
+          "lineRange": [
+            70,
+            129
+          ],
+          "explanation": "Hàm lõi của module, trả ba giá trị. Giai đoạn 1 chạy **ngược** `t = T-1..0`: với mỗi trạng thái, tính `u = r - logsumexp(-beta*(c + u_{t+1}))/beta`, tức Bellman mềm với tham số `beta` điều khiển mức \"mềm\". Ở đây có thể thấy rõ chính sách Boltzmann đang được ghi **đồng thời** với giá trị: `pol[...] += exp(nbq - lse)`; do `+=` trên nền vector 0.0, lần ghi đầu tiên thực chất là gán. Giai đoạn 2 chạy **tiến** `t = 0..T-1`, bắt đầu bằng toàn bộ khối lượng `1.0` tại trạng thái 0 — không có 10.000 tác tử riêng lẻ, chỉ có mật độ. Chi phí xã hội được tích lũy trên cả chi phí tắc nghẽn và chi phí di chuyển, cộng cuối kỳ. `continue` khi `mass <= 0.0` bỏ qua trạng thái không có khối lượng.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Baseline ích kỷ myopic",
+          "lineRange": [
+            131,
+            143
+          ],
+          "explanation": "Trước khi giải điểm bất động, mô hình chạy một \"baseline mù tắc nghẽn\": truyền vào mật độ toàn số không, nghĩa là mỗi tác tử lập kế hoạch như thể không có ai khác trên đường. Kết quả `selfish_rho` chính là hành vi ích kỷ không phối hợp — tất cả dồn vào kênh nhanh nhất. `selfish_peak_bottleneck` lấy cực đại mật độ tại trạng thái 1 trên toàn horizon; đây là mốc so sánh để tính mức giảm `86.18%`.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Lặp điểm bất động có giảm chấn",
+          "lineRange": [
+            145,
+            168
+          ],
+          "explanation": "Vòng lặp tối đa 250 lần: giải best response theo `rho` hiện tại, đo độ lệch L1 giữa `rho` và `br_rho` rồi chia cho `horizon + 1` để thành sai số trung bình theo thời gian. Bước cập nhật dùng **giảm chấn giảm dần** `damp = 2/(it+4)`, tức bước lớn lúc đầu và nhỏ dần — đây là điểm quan trọng: cập nhật thẳng `rho = br_rho` thường dao động, giảm chấn kiểu Robbins–Monro giúp hội tụ. Điều kiện dừng là `< 1e-7`; theo telemetry, vòng lặp chạm trần 250 và dừng với `3.25e-7`, nên con số sai số báo cáo thực chất là **chưa đạt ngưỡng** — chi tiết cần đọc đúng.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Đo mật độ, bảo toàn khối lượng và báo cáo",
+          "lineRange": [
+            169,
+            195
+          ],
+          "explanation": "Sau vòng lặp, giải lại một lần với `rho` hội tụ để lấy mật độ cuối và chi phí xã hội. `max_mass_err` kiểm tra tổng mật độ mỗi bước thời gian bằng 1 — bảo toàn khối lượng là bất biến của Fokker–Planck và là phép kiểm tra độ tin cậy. `reduction_pct` được `clamp(0.0, 1.0)` nên không bao giờ âm, và có `max(1e-12)` chống chia cho 0. Struct cuối gán đúng mọi trường của báo cáo, giữ nguyên tên cũ `nash_exploitability` dù bản chất là residual mật độ.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Kiểm thử hội tụ Nash",
+          "lineRange": [
+            197,
+            222
+          ],
+          "explanation": "Test khẳng định bốn tính chất: residual `< 1e-4` (lỏng hơn ngưỡng dừng `1e-7` trong thuật toán — cố ý, vì vòng lặp không đạt ngưỡng), sai số khối lượng `< 1e-12`, giảm tắc nghẽn `> 55%` và chi phí xã hội Nash nhỏ hơn `55%` của baseline ích kỷ. Ngưỡng được chọn để kiểm tra *định tính* (Nash tốt hơn ích kỷ rõ rệt) thay vì khóa cứng con số, nên thay đổi nhỏ trong tham số `beta` không làm gãy test.",
+          "tourOrder": 5
+        }
+      ]
+    },
+    "artifacts/koopman_telemetry.json": {
+      "overview": "Artifact telemetry đã sinh, chứa kết quả của cả hai benchmark trong một tài liệu JSON hai nhánh. Đây là tệp mà CI đối chiếu với dung sai tương đối `1e-4` và tuyệt đối `1e-6` để chặn drift (bước 6), đồng thời là nguồn dữ liệu duy nhất cho script vẽ hình.",
+      "sections": [
+        {
+          "title": "Header và phạm vi tuyên bố",
+          "lineRange": [
+            1,
+            4
+          ],
+          "explanation": "`engine` nêu định danh phiên bản, `runtime_ms` là thời gian chạy thực tế (khoảng `2.71` ms), và `claim_scope` khóa phạm vi: *synthetic quadratic EDMD và mật độ mean-field rời rạc*. Trường `runtime_ms` là trường biến thiên duy nhất — đây là lý do CI phải bỏ qua nó khi so sánh artifact, nếu không sẽ luôn báo drift. Mọi trường còn lại đều tất định.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Nhánh Koopman EDMD",
+          "lineRange": [
+            5,
+            14
+          ],
+          "explanation": "`observable_hilbert_dim: 9`, `training_pairs: 160`, `rollout_horizon_steps: 25` khớp chính xác các hằng số trong `koopman_edmd.rs`. `linear_probe_rmse` là `0.391071` (đúng ngưỡng test `> 0.25`), còn `koopman_edmd_rmse` được làm tròn tới 12 chữ số nên hiển thị `1.3e-11`. `precision_gain_x` cỡ `3e10` là hệ quả số học của phép chia cho một RMSE gần 0 — con số ấn tượng nhưng cần hiểu nó bị chi phối bởi mẫu số cực nhỏ. `unstable_swarm_spectral_radius: 1.4042` lớn hơn ngưỡng `1.05` nên `instability_bifurcation_detected` là `true`.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Nhánh mean-field Nash",
+          "lineRange": [
+            15,
+            28
+          ],
+          "explanation": "Bảy trạng thái, horizon 4, `fixed_point_iters: 250` cho thấy vòng lặp **chạm trần** thay vì hội tụ sớm; `nash_exploitability_residual: 3.25e-7` vẫn trên ngưỡng dừng `1e-7`. `max_population_conservation_err` bằng 0 ở mức hiển thị — bảo toàn khối lượng chính xác tới độ chính xác số. Cặp congestion `0.92314` → `0.12758` cho mức giảm `86.18%`, và chi phí xã hội giảm từ `6.03619` xuống `1.19268` (khoảng 80%). Cách các trường này được định dạng 5 chữ số thập phân trong `main.rs` giải thích vì sao artifact so sánh được ổn định giữa các lần chạy.",
+          "tourOrder": 6
+        }
+      ]
+    },
+    "scripts/render_koopman_telemetry.py": {
+      "overview": "Script Python dùng Pillow đọc `artifacts/koopman_telemetry.json` và vẽ banner khoa học hai bảng ra `assets/koopman_mfg_telemetry.png`. Đây là cầu nối giữa dữ liệu tính toán và hình minh họa trong README/bài báo (bước 6), và minh họa nguyên tắc tách dữ liệu khỏi phần trình bày.",
+      "sections": [
+        {
+          "title": "Import và nạp font dự phòng",
+          "lineRange": [
+            1,
+            13
+          ],
+          "explanation": "Script chỉ dùng `json`, `math`, `os` từ thư viện chuẩn cộng `PIL`. `load_font` bọc `ImageFont.truetype` trong `try/except OSError` và quay về `ImageFont.load_default()` nếu font không có — nhờ vậy script chạy được cả trên máy không cài font hệ thống, chỉ với chữ nhỏ hơn. Đây là mẫu phòng vệ điển hình cho công cụ render đa môi trường.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Đọc telemetry và dựng khung",
+          "lineRange": [
+            16,
+            37
+          ],
+          "explanation": "Đường dẫn gốc được suy ra từ `__file__` (`..` lên một cấp) thay vì phụ thuộc thư mục làm việc — nên lệnh `python scripts/render_koopman_telemetry.py` chạy đúng từ bất kỳ đâu. Ảnh `1380 × 480` với nền tối `(7, 11, 20)` tạo phong cách scientific dashboard. Bốn font ở bốn kích cỡ khác nhau (tiêu đề, phụ, header bảng, mono) cho phân cấp thị giác. Header đọc `data['runtime_ms']` trực tiếp, nên con số trên hình luôn là thời gian chạy của lần sinh telemetry gần nhất.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Bảng 1: đồ thị minh họa EDMD",
+          "lineRange": [
+            39,
+            61
+          ],
+          "explanation": "Panel trái vẽ hai đường: parabol `1.85x² - 0.6` (chân lý phi tuyến) và đường thẳng `0.35x` (linear probe), với phép biến đổi tọa độ `px = 46 + 600k/29`, `py = 290 - 65*value` để đưa giá trị toán học vào pixel. **Điểm cần chú ý:** tiêu đề ghi rõ *\"Illustrative Curves\"* — các đường này được vẽ từ công thức minh họa, **không** phải dữ liệu từ quỹ đạo benchmark; chỉ các con số RMSE/spectral radius bên dưới mới đọc từ telemetry. Đây là cách trung thực để một hình vừa trực quan vừa không ngụy tạo dữ liệu.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Bảng 2: thanh so sánh tắc nghẽn",
+          "lineRange": [
+            63,
+            81
+          ],
+          "explanation": "Panel phải vẽ hai thanh ngang bằng `rounded_rectangle`: chiều rộng `612 * min(1.0, value)` — `min(1.0, ...)` chặn thanh tràn khung nếu giá trị vượt 1. Màu đỏ cho baseline myopic và xanh lá cho Nash, tạo mã hóa thị giác nhất quán. Các dòng chú thích đọc trực tiếp bốn khóa của telemetry (residual, số vòng lặp, hai chi phí xã hội, sai số khối lượng), đảm bảo mọi con số trên ảnh truy vết được về một trường JSON cụ thể.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Lưu ảnh và điểm vào",
+          "lineRange": [
+            83,
+            90
+          ],
+          "explanation": "`os.makedirs(..., exist_ok=True)` bảo đảm `assets/` tồn tại trước khi ghi, giữ script idempotent. Ảnh được ghi vào `assets/koopman_mfg_telemetry.png` — đúng đường dẫn mà README tham chiếu ở dòng 17, nên vòng tái tạo là khép kín. Khối `if __name__ == \"__main__\"` đặt lệnh gọi sau cùng, cho phép module được import mà không có tác dụng phụ — mẫu chuẩn của script Python có thể tái sử dụng.",
+          "tourOrder": 6
+        }
+      ]
+    },
+    "lean/README.md": {
+      "overview": "Hướng dẫn cho thư mục `lean/`: một đóng góp mô hình Lean 4 dạng kernel-only phản chiếu phần đại số của repo, build bằng Lake. Tệp giải thích cách chạy kiểm chứng, liệt kê tên định lý chính và — quan trọng nhất — giới hạn phạm vi của mô hình hình thức (bước 7).",
+      "sections": [
+        {
+          "title": "Mục đích và danh sách tệp",
+          "lineRange": [
+            1,
+            9
+          ],
+          "explanation": "Mở đầu nêu rõ: đây là mô hình Lean 4 *kernel-only* cho phần lõi đại số, phản chiếu bộ audit tại `neuralese-lean-verify`. Chỉ hai tệp được nêu: `KoopmanMFG.lean` (mô hình chính của repo) và `Basic.lean` (bổ đề hữu tỉ dùng chung). Việc không cần Mathlib là quyết định thiết kế: giảm phụ thuộc, tăng tốc build và giữ chứng minh dễ kiểm tra thủ công.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Build với Lake",
+          "lineRange": [
+            11,
+            21
+          ],
+          "explanation": "Hướng dẫn dùng toolchain Lean 4.39+ và lệnh `lake build` trong thư mục `lean/`. Đoạn sau nêu tuyên bố kiểm chứng mạnh: không `sorry`, không axiom tùy biến, không axiom native-evaluation; các axiom bắc cầu kỳ vọng chỉ gồm `propext`, `Classical.choice`, `Quot.sound` — ba axiom nền của Lean. Đây là tiêu chuẩn để một chứng minh được coi là *thực sự* kiểm chứng.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Tên định lý và giới hạn phạm vi",
+          "lineRange": [
+            23,
+            29
+          ],
+          "explanation": "Danh sách tên định lý (`koopman_linearity_add`, `edmd_exact_linearization`, `boltzmann_policy_normalized`, ...) là chỉ mục để tra cứu nhanh trong `KoopmanMFG.lean`. Mục **Scope** là phần đáng đọc nhất: đây là mô hình đại số *thu giản*, không phải chứng minh tương đương với cài đặt Rust/Python/JavaScript/WASM, cũng không phải chứng minh các tuyên bố benchmark thực nghiệm. Sự phân biệt này ngăn người đọc hiểu quá mức mức độ bảo đảm mà Lean đem lại.",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "lean/NeuraleseVerify.lean": {
+      "overview": "Tệp gốc (root) của thư viện Lean, chỉ gồm hai lệnh `import`. Nó là điểm vào mà `lake build` biên dịch để nạp toàn bộ cây chứng minh (bước 7).",
+      "sections": [
+        {
+          "title": "Gom module chứng minh",
+          "lineRange": [
+            1,
+            2
+          ],
+          "explanation": "Hai dòng import nối `NeuraleseVerify.Basic` (bổ đề đại số hữu tỉ dùng chung) và `NeuraleseVerify.KoopmanMFG` (tính tuyến tính của toán tử Koopman, EDMD tuyến tính chính xác, chuẩn hóa chính sách Boltzmann–Nash, bảo toàn khối lượng Fokker–Planck). Trong Lean, một tệp import trống tác dụng như \"ô gom\" để mọi định lý trong cây được build và kiểm tra khi chạy `lake build` tại thư mục `lean/` — nhờ vậy chỉ cần một mục tiêu build là đủ để kiểm chứng toàn bộ.",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "lean/NeuraleseVerify/Basic.lean": {
+      "overview": "Tệp bổ đề nền của thư viện Lean: các tính chất dấu, bình phương và phép chia trên kiểu `Rat` (số hữu tỉ chính xác) được gom vào namespace `Neuralese`. Đây là tầng thấp nhất của bước tour 7 (xác minh hình thức bằng Lean 4): `KoopmanMFG.lean` import tệp này để dùng lại các bổ đề khi chứng minh tuyến tính của toán tử Koopman và bảo toàn khối lượng. Điểm đáng chú ý là toàn bộ chỉ dựa trên `Std`, không dùng Mathlib và không dùng số thực dấu phẩy động, nên mọi chứng minh đều kiểm được bởi kernel.",
+      "sections": [
+        {
+          "title": "Khai báo và phạm vi namespace",
+          "lineRange": [
+            1,
+            11
+          ],
+          "explanation": "Tệp chỉ import `Std`, tức thư viện chuẩn đi kèm Lean, và mở namespace `Neuralese` cho toàn bộ nội dung. Đoạn chú thích dạng `/--! ... -/` giải thích lựa chọn thiết kế cốt lõi: các repo trong hệ sinh thái đều là số học, nên phần đại số được hình thức hóa trên `Rat` để phép tính chính xác tuyệt đối và kernel kiểm được mà không cần Mathlib hay số thực dấu phẩy động. Việc tránh Mathlib giữ thời gian build nhỏ và loại bỏ mọi phụ thuộc mạng khi `lake build`.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Tính dương của 2 và bình phương không âm",
+          "lineRange": [
+            13,
+            23
+          ],
+          "explanation": "`rat_two_pos` chứng minh `0 < 2` bằng `decide +kernel`, nghĩa là để kernel tự tính toán thay vì chạy qua tactic thông thường — cách rẻ nhất cho mệnh đề số học cụ thể. `rat_two_ne_zero` suy ra `2 ≠ 0` bằng `grind`. `rat_mul_self_nonneg` là bổ đề khó nhất trong nhóm: chia trường hợp theo dấu của `x`, nếu `x < 0` thì dùng `h' : 0 ≤ -x` và đẳng thức `(-x)*(-x) = x*x` rồi `rw` để đưa về trường hợp đã biết — mẫu chứng minh bằng cách đổi biến đại số thay vì gọi bổ đề bậc cao.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Lũy thừa bình phương",
+          "lineRange": [
+            25,
+            32
+          ],
+          "explanation": "`rat_sq_nonneg` chuyển `x ^ 2` về `x * x` bằng `grind` rồi gọi lại bổ đề vừa chứng minh, cho thấy cách tái sử dụng bổ đề để tránh chứng minh trùng lặp. `rat_div_nonneg` mở `Rat.div_def` để đưa phép chia về phép nhân với nghịch đảo, sau đó dùng `Rat.inv_pos` và `Rat.le_of_lt` để biến `0 < b` thành `0 ≤ b⁻¹`. Chuỗi biến đổi này lộ ra rằng trong Lean, phép chia trên `Rat` không phải nguyên thủy mà được định nghĩa qua nghịch đảo.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Chia dương và cộng dương",
+          "lineRange": [
+            34,
+            42
+          ],
+          "explanation": "`rat_div_pos` là bản chặt hơn của bổ đề trước, dùng `Rat.mul_pos` thay cho `mul_nonneg` với cùng khuôn mẫu chứng minh. `rat_add_pos` và hai bổ đề chuyển đổi giữa `a ≤ b` và `0 ≤ b - a` đều đóng bằng `grind`, một tactic tự động của Lean 4 — đây là chỗ tác giả chấp nhận để máy tìm chứng minh vì mệnh đề tuyến tính đơn giản. Cặp bổ đề chuyển đổi này rất hữu ích vì mã nguồn Rust đo sai số bằng hiệu hai giá trị, còn chứng minh Lean lại nói bằng quan hệ thứ tự.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Bình phương bằng 0 và kết thúc",
+          "lineRange": [
+            44,
+            46
+          ],
+          "explanation": "`rat_nonneg_of_sq_zero` phát biểu rằng nếu `x * x = 0` thì `x = 0`, tức miền `Rat` không có ước của 0 — điều cần khi lập luận về chuẩn và mật độ khác 0. Chứng minh giao hết cho `grind`, phù hợp với vai trò bổ đề tiện dụng hơn là kết quả sâu. Dòng `end Neuralese` đóng namespace để mọi tệp import sau dùng tên đầy đủ `Neuralese.rat_*`.",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "lean/NeuraleseVerify/KoopmanMFG.lean": {
+      "overview": "Đây là tệp chứng minh trung tâm của tầng Lean: nó hình thức hóa phần đại số của hai module Rust `koopman_edmd.rs` và `mean_field_games.rs`. Nội dung gồm bốn khối — tuyến tính của toán tử Koopman pullback, định lý EDMD tuyến tính chính xác ở mọi tầm nhìn, chuẩn hóa chính sách Boltzmann–Nash, và bảo toàn khối lượng của bước Fokker–Planck tiến. Trong bước tour 7, tệp này là bằng chứng rằng các tuyên bố toán học trong bài báo và trang giải thích không chỉ là lời nói suông mà có chứng minh máy kiểm.",
+      "sections": [
+        {
+          "title": "Import và tuyên bố nội dung",
+          "lineRange": [
+            1,
+            17
+          ],
+          "explanation": "Tệp import `NeuraleseVerify.Basic` để thừa hưởng các bổ đề hữu tỉ, rồi mở namespace `Neuralese.Koopman`. Khối chú thích nêu chính xác bốn điều sẽ được chứng minh, kèm một câu rất quan trọng: định lý EDMD đúng cho *mọi* kiểu trạng thái và *mọi* số chiều observable, tức kết quả không phụ thuộc vào hệ kiểm tra cụ thể. Cách đặt vấn đề này cho thấy tác giả tách phần đại số thuần túy khỏi phần số học dấu phẩy động của Rust.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Định nghĩa toán tử pullback",
+          "lineRange": [
+            19,
+            23
+          ],
+          "explanation": "`addFn` và `smulFn` định nghĩa phép cộng và nhân vô hướng theo từng điểm trên không gian hàm `α → Rat`, tức chính không gian observable. `pullback F g` hiện thực toán tử Koopman `(K_F g)(x) = g(F x)` bằng cách hợp hàm — chỉ một dòng, vì toán tử Koopman về bản chất là phép hợp. Việc dùng `α → Rat` (hàm tổng quát) thay vì vector hữu hạn chiều khiến mọi định lý sau đây đúng cho không gian vô hạn chiều, đúng như lý thuyết.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Tuyến tính của toán tử Koopman",
+          "lineRange": [
+            25,
+            37
+          ],
+          "explanation": "Bốn định lý `koopman_linearity_add`, `koopman_linearity_smul`, `koopman_constant` và `koopman_zero` đều đóng bằng `rfl` (hoặc `funext x; rfl`). Đây không phải mẹo — tuyến tính của toán tử Koopman là đẳng thức định nghĩa: `(g+h)(F x) = g(F x) + h(F x)` đúng ngay khi mở định nghĩa. Chính vì thế tính tuyến tính chính xác của Koopman là điều hiển nhiên, còn phần khó của EDMD nằm ở chỗ chọn từ điển hữu hạn chiều.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Hàm lặp tổng quát",
+          "lineRange": [
+            39,
+            43
+          ],
+          "explanation": "`it` định nghĩa lặp hàm bằng đệ quy có cấu trúc trên `Nat`: trường hợp 0 trả về `x`, trường hợp `n+1` áp `f` lên kết quả của `it f n x`. Định nghĩa này là công cụ chung cho cả quỹ đạo phi tuyến `it F n x` lẫn quỹ đạo tuyến tính `it T n (Ψ x)`, nhờ đó định lý EDMD có thể so sánh trực tiếp hai bên. Dùng `Nat` (không âm) thay vì `Int` giúp mọi chứng minh quy nạp rơi đúng vào khuôn `zero`/`succ`.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Giao hoán của lặp hàm",
+          "lineRange": [
+            44,
+            52
+          ],
+          "explanation": "`it_comm` chứng minh `it F n (F x) = F (it F n x)` bằng quy nạp trên `n`, trường hợp `succ` dùng giả thiết quy nạp `ih` rồi `rw`. Bổ đề này nghe hiển nhiên nhưng cần thiết vì định nghĩa `it` áp hàm ở đầu bên trái, còn quỹ đạo thực tế lại tiến một bước ở cuối. Việc tách nó thành bổ đề riêng giữ chứng minh chính ngắn và dễ đọc.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Lặp của pullback",
+          "lineRange": [
+            54,
+            63
+          ],
+          "explanation": "`koopman_pullback_iterate` phát biểu `it (pullback F) n g = fun x => g (it F n x)`: lặp toán tử Koopman n lần tương đương đọc observable tại trạng thái đã tiến n bước. Chứng minh quy nạp `generalizing g` (tổng quát hóa cả observable) để giả thiết quy nạp dùng được với `g` bất kỳ, và bước cuối cần đúng `it_comm` để đổi thứ tự. Đây là mắt xích nối ngôn ngữ toán tử với ngôn ngữ quỹ đạo.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Định lý EDMD chính xác",
+          "lineRange": [
+            65,
+            78
+          ],
+          "explanation": "`edmd_exact_linearization` là kết quả trung tâm: nếu tồn tại `T` tuyến tính (kiểu `(Fin m → Rat) → (Fin m → Rat)`) và `Ψ` sao cho `T (Ψ x) = Ψ (F x)` với mọi `x`, thì `it T n (Ψ x) = Ψ (it F n x)` với mọi `n`. Chứng minh chỉ là quy nạp và dùng giả thiết `hT` — không có bất kỳ đại số tuyến tính nào. Thông điệp cần đọc ra: tính chính xác theo mọi bước là hệ quả của giả thiết đóng `hT`, nên câu hỏi thực tế duy nhất là từ điển có thỏa `hT` hay không.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Chính sách Boltzmann–Nash",
+          "lineRange": [
+            80,
+            87
+          ],
+          "explanation": "`policy w0 w1` chia hai trọng số cho tổng của chúng, trả về một cặp `Rat × Rat`; đây là dạng rời rạc hai hành động của phân phối Boltzmann. `boltzmann_policy_normalized` chứng minh tổng hai thành phần bằng 1 với giả thiết `w0 + w1 ≠ 0`. Việc giả thiết mẫu khác 0 được đưa vào như tiền đề thay vì xử lý riêng cho thấy chứng minh chỉ nói về trường hợp xác định — trùng với cách mã Rust giả định mẫu dương.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Bảo toàn khối lượng Fokker–Planck",
+          "lineRange": [
+            89,
+            106
+          ],
+          "explanation": "`fokker_planck_mass_two` là trường hợp hai trạng thái: nếu hai hàng chuyển tiếp có tổng bằng 1 thì tổng khối lượng sau bước tiến vẫn là `a + b`. `nash_population_mass_conserved` mở rộng cùng ý tưởng cho ma trận chuyển tiếp sinh bởi chính sách Boltzmann–Nash, dùng lại `boltzmann_policy_normalized` hai lần để lấy hai đẳng thức hàng rồi `grind`. Lưu ý bảo toàn khối lượng ở đây là hệ quả của việc hàng cộng lại bằng 1, tức một kiểm tra sổ sách chứ không phải một định luật vật lý.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Lift chín observable",
+          "lineRange": [
+            108,
+            116
+          ],
+          "explanation": "`lift9` liệt kê chín đơn thức `[1, x1, x2, x1^2, x1*x2, x2^2, x1^3, x1^2*x2, x2^3]`, khớp với từ điển mà bản Rust và kernel C dùng. Có thể thấy ngay nó không phải basis bậc ba đầy đủ: hạng tử `x1*x2^2` bị thiếu, một bất đối xứng mà trang giải thích cũng chỉ ra. `lift9_length` chỉ chứng minh độ dài danh sách bằng 9 bằng `simp`, tức kiểm số lượng chứ không kiểm thứ tự hay kiểu `Fin 9` — một giới hạn của hình thức hóa cần nhớ khi đọc.",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "lean/lakefile.toml": {
+      "overview": "Đây là tệp cấu hình Lake, hệ thống build của Lean 4, khai báo gói `neuralese-lean-koopman_neuralese` phiên bản 1.0.0 và thư viện mục tiêu `NeuraleseVerify`. Tệp cực ngắn nhưng là điều kiện để `lake build` biết phải biên dịch và kiểm tra những tệp `.lean` nào trong thư mục `NeuraleseVerify/`. Trong bước tour 7, nó là mảnh ghép khiến toàn bộ chứng minh ở `Basic.lean` và `KoopmanMFG.lean` thực sự được máy kiểm tra thay vì chỉ nằm đó như văn bản.",
+      "sections": [
+        {
+          "title": "Định danh gói và mục tiêu mặc định",
+          "lineRange": [
+            1,
+            3
+          ],
+          "explanation": "Ba dòng đầu đặt tên gói, phiên bản và `defaultTargets = [\"NeuraleseVerify\"]`. Vì mục tiêu mặc định là thư viện `NeuraleseVerify`, lệnh `lake build` không cần tham số vẫn biên dịch và kiểm tra toàn bộ chứng minh. Tên gói có hậu tố dài bất thường nhưng chỉ là nhãn, không ảnh hưởng đường dẫn module.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Khai báo thư viện Lean",
+          "lineRange": [
+            4,
+            5
+          ],
+          "explanation": "Khối `[[lean_lib]]` với `name = \"NeuraleseVerify\"` khai báo một thư viện mà Lake sẽ lấy module gốc là `NeuraleseVerify.lean` và các module con trong thư mục cùng tên. Nhờ khai báo này, `import NeuraleseVerify.Basic` trong `KoopmanMFG.lean` được phân giải đúng thay vì lỗi không tìm thấy module. Không có khối phụ thuộc `[[require]]` nào, phản ánh đúng cam kết chỉ dùng `Std` của thư viện chuẩn.",
+          "tourOrder": 7
+        }
+      ]
+    },
+    "wasm/koopman_kernels.c": {
+      "overview": "Mã nguồn C độc lập (freestanding) cho hai hàm thực thi nóng của Koopman, biên dịch sang wasm32 để trang studio chạy trong trình duyệt. Tệp xuất đúng hai hàm: `wasm_koopman_lift9` nâng trạng thái hai chiều lên chín observable đa thức, và `wasm_koopman_step9` thực hiện một bước nhân ma trận 9×9 với vector. Trong bước tour 8, đây là con đường song song với lõi Rust: cùng thuật toán, cùng từ điển, nhưng viết bằng C và không chứa bất kỳ logic EDMD hay mean-field nào — phần đó nằm ở JavaScript.",
+      "sections": [
+        {
+          "title": "Chú thích và lệnh biên dịch",
+          "lineRange": [
+            1,
+            2
+          ],
+          "explanation": "Hai dòng chú thích ghi rõ mục đích và lệnh biên dịch chính xác: `clang --target=wasm32 -O3 -msimd128 -nostdlib -Wl,--no-entry -Wl,--export-all`. Các cờ này giải thích toàn bộ hình dạng của tệp `.wasm` sinh ra: không có hàm `main`, không import thư viện, mọi ký hiệu đều được export. Cần lưu ý `-msimd128` chỉ là bật target feature của trình biên dịch; mã nguồn không có intrinsic SIMD nào, nên tuyên bố SIMD128 là về năng lực biên dịch chứ không phải tối ưu viết tay.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Nâng chín observable",
+          "lineRange": [
+            4,
+            16
+          ],
+          "explanation": "`wasm_koopman_lift9` nhận hai số thực và một con trỏ đầu ra, tính trước `x1^2` và `x2^2` vào `s1`, `s2` để tái dùng, rồi ghi lần lượt chín đơn thức `[1, x1, x2, x1², x1x2, x2², x1³, x1²x2, x2³]`. Cách tính trước `s1*s1`... thực ra là `s1*x1` cho bậc ba, giảm số phép nhân so với tính lại từ đầu. Hàm trả `void` và ghi qua con trỏ vì WebAssembly không có kiểu trả về nhiều giá trị cho mảng — JavaScript phải tự cấp vùng nhớ trong `memory` và đọc lại, đúng như trang studio làm.",
+          "tourOrder": 8
+        },
+        {
+          "title": "Bước nhân ma trận 9×9",
+          "lineRange": [
+            18,
+            26
+          ],
+          "explanation": "`wasm_koopman_step9` thực hiện một bước `psi_out = psi_in · K` với ma trận `k_mat` lưu theo hàng (row-major), nên phần tử `(i, j)` nằm ở `k_mat[i * 9 + j]`. Hai vòng lặp lồng nhau tính từng thành phần đầu ra bằng cách cộng dồn `psi_in[i] * k_mat[i*9+j]`, giữ `acc` trong thanh ghi — chính là biến thể nhân ma trận-vector tối ưu bộ nhớ đệm. Không có kiểm tra biên hay kích thước: hợp đồng là mọi con trỏ phải trỏ tới vùng nhớ hợp lệ 9 phần tử, và việc cấp phát thuộc về phía JavaScript.",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "docs/koopman_kernels.wasm": {
+      "overview": "Đây là module WebAssembly đã biên dịch từ `wasm/koopman_kernels.c` (1.923 byte), được trang `docs/index.html` tải về và khởi tạo để tăng tốc bước nhân ma trận 9×9. Tệp là dữ liệu nhị phân nên không đọc như văn bản; phần này mô tả những gì quan sát được từ header, bảng export và phần metadata của module. Trong bước tour 8, nó là artifact cho thấy đường ống C → wasm32 → trình duyệt hoạt động thật, không chỉ là lệnh biên dịch nằm trong chú thích.",
+      "sections": [
+        {
+          "title": "Header, export và metadata",
+          "lineRange": [
+            1,
+            5
+          ],
+          "explanation": "Byte đầu là magic `\\0asm` với version 1, xác nhận module wasm hợp lệ; ngay sau đó là các section type, function, memory, global và export. Bảng export chứa `memory` cùng `__wasm_call_ctors`, `wasm_koopman_lift9`, `wasm_koopman_step9`, cộng một loạt global `__stack_low`, `__stack_high`, `__heap_base`, `__data_end` do trình liên kết sinh. Phân tích type section cho thấy `lift9` có chữ ký `(f64, f64, i32) -> void` và `step9` là `(i32, i32, i32) -> void`, khớp đúng hai hàm C. Phần `producers` ghi `clang 21.1.8` và danh sách target feature gồm `simd128`, `bulk-memory`, `multivalue` — đó là các feature được bật khi biên dịch, không phải bằng chứng có lệnh SIMD được sinh ra, và bản thân module không chứa logic EDMD hay mean-field nào.",
+          "tourOrder": 8
+        }
+      ]
+    },
+    "docs/index.html": {
+      "overview": "Studio HTML tương tác duy nhất của dự án: một trang tự chứa (không framework, không bundler) mô phỏng hai nửa của repo ngay trong trình duyệt. Tab 1 khớp EDMD chín observable trên đa tạp cong và so sánh quỹ đạo Koopman với linear probe; tab 2 giải trò chơi mean-field Nash bảy trạng thái bằng lặp điểm bất động HJB/Fokker–Planck có giảm chấn. Trong bước tour 9, đây là nơi kernel WASM ở bước 8 được tải và gọi thật, còn các con số hiển thị là phiên bản JavaScript của thuật toán trong lõi Rust.",
+      "sections": [
+        {
+          "title": "Head, biến CSS và thẻ mạng xã hội",
+          "lineRange": [
+            1,
+            49
+          ],
+          "explanation": "Phần head khai báo `lang=\"vi\"`, viewport và một bảng biến CSS gồm nền tối, panel, viền và năm màu nhấn (emerald, cyan, amber, coral, violet) dùng xuyên suốt hai tab. Toàn bộ style nằm trong một thẻ `<style>` duy nhất nên trang chạy được từ đĩa mà không cần mạng, chỉ trừ ảnh social preview trỏ về GitHub. Các media query ở dòng 34 và 39 chuyển bố cục hai cột và bốn cột thống kê về một/hai cột trên màn hình hẹp.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Khung trang và hai tab",
+          "lineRange": [
+            50,
+            122
+          ],
+          "explanation": "Phần body dựng thanh tiêu đề có badge `kpBadge` (sau này được JavaScript cập nhật theo việc tải WASM), hai nút tab gọi `setTab(0/1)`, rồi hai khối `.view` với id `v0`, `v1`. Mỗi tab có toolbar hai nút đối lập: tab EDMD chuyển giữa chế độ hội tụ (μ = 0.94) và bị tiêm bất ổn (μ = 1.06); tab MFG chuyển giữa cân bằng Nash và bầy đàn ích kỷ. Các ô `.st` chứa số liệu mặc định được JavaScript ghi đè ngay khi trang chạy, nên giá trị trong HTML chỉ là placeholder.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Nạp WASM và tiện ích dựng hình",
+          "lineRange": [
+            124,
+            148
+          ],
+          "explanation": "Hàm `boot` tự gọi ngay (IIFE async) fetch `./koopman_kernels.wasm`, khởi tạo bằng `WebAssembly.instantiate` và lưu `instance.exports` vào biến toàn cục `kpWasm`. Toàn bộ nằm trong `try/catch` rỗng, nên nếu tải hay khởi tạo thất bại trang vẫn chạy và badge chuyển thành nhãn dự phòng `FLOAT64 OPERATOR ENGINE ACTIVE` — một thiết kế suy giảm mềm đáng chú ý. `setTab` chỉ bật/tắt class `active` trên nút và khối view, còn `lift9` lặp lại đúng chín đơn thức của kernel C bằng JavaScript.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Khử Gauss có pivoting",
+          "lineRange": [
+            150,
+            176
+          ],
+          "explanation": "`solveDense(M, B, n, nrhs)` là bộ giải tuyến tính tự viết, nhận ma trận `M` cỡ `n×n` và vế phải `B` cỡ `n×nrhs` trong `Float64Array` phẳng. Vòng ngoài chọn pivot theo trị tuyệt đối lớn nhất trong cột rồi hoán đổi cả hàng ma trận lẫn hàng vế phải; sau đó khử về tam giác trên và giải ngược. Chi tiết cần để ý: `1 / (a[...] || 1e-15)` thay pivot bằng `1e-15` thay vì báo lỗi, nên ma trận suy biến sẽ cho kết quả vô nghĩa một cách im lặng — cùng một lựa chọn với lõi Rust.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Khớp EDMD trên lưới",
+          "lineRange": [
+            178,
+            192
+          ],
+          "explanation": "`solveKoopmanLive(mu)` cố định `lam = 0.76`, `gam = 1.85` và chỉ nhận `mu` từ nút bấm, hiện thực ánh xạ chậm `x1' = mu*x1`, `x2' = lam*(x2 - gam*x1²) + gam*mu²*x1²`. Trên lưới 10×12 trong `[-1.3, 1.3]²` nó cộng dồn hai ma trận Gram: `gL/aL` cho probe tuyến tính 2×2 và `gK/aK` cho EDMD 9×9 từ `lift9`. Mỗi ma trận Gram được khởi tạo với ridge `1e-9`/`1e-10` trên đường chéo để tránh suy biến — tương đương điều chuẩn nhỏ trong EDMD chuẩn. Hai lần gọi `solveDense` sau đó cho ra trọng số probe và ma trận Koopman `KK`.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Rollout 25 bước và đường WASM",
+          "lineRange": [
+            193,
+            225
+          ],
+          "explanation": "Vòng lặp chạy 25 bước trên ba quỹ đạo: quỹ đạo thật `trT`, quỹ đạo probe tuyến tính `trL`, và quỹ đạo Koopman trong không gian observable `psi`. Khi `kpWasm` có mặt, code ghi `KK` và `psi` vào bộ nhớ tuyến tính ở index 128 và 256 của `Float64Array`, gọi `wasm_koopman_step9(128*8, 256*8, 280*8)` rồi đọc kết quả từ index 280 — địa chỉ byte thủ công, không có kiểm tra biên. Nếu không có WASM, cùng phép nhân được làm bằng vòng lặp JavaScript, nên hai đường cho kết quả tương đương. Cuối cùng sai số bình phương được cộng dồn và RMSE chia cho 50 (25 bước × 2 tọa độ), rồi ghi vào bốn ô thống kê.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Vẽ quỹ đạo và sai số log",
+          "lineRange": [
+            226,
+            251
+          ],
+          "explanation": "Khối này lấy context 2D của `cvKoop`, dựng hàm `toP` ánh xạ tọa độ toán học sang pixel, rồi vẽ parabol bất biến `y = gam*x²` bằng nét đứt — đúng đa tạp mà hệ bị hút về. Ba quỹ đạo được vẽ chồng với màu và độ dày khác nhau (đỏ probe, vàng chân lý, xanh Koopman) để mắt so sánh trực tiếp. Canvas thứ hai vẽ sai số theo thang `log10`, kẹp trong `[-14, 1]` và sàn `1e-14`, nên sai số bằng 0 của Koopman vẫn hiện thành đường đáy thay vì `-Infinity`.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Bộ giải mean-field Nash",
+          "lineRange": [
+            253,
+            291
+          ],
+          "explanation": "`solveMfgBrowser` dựng đồ thị bảy trạng thái với `S = 7`, chân trời `T = 4`, `beta = 7.5`: trạng thái 0 nối tới cổ chai 1 và bốn hành lang 2–5, trạng thái 6 là đích hấp thụ. `stepHjbFp` chạy quy hoạch động ngược dùng log-sum-exp có trừ max `m` để tránh tràn số, rồi chạy Fokker–Planck tiến để lan mật độ và tính chi phí xã hội. Điểm bất động được tìm bằng 90 vòng giảm chấn với hệ số `dmp = 2/(it+4)` giảm dần — kiểu trung bình fictitious play. Mọi hằng số chi phí và cấu trúc đồ thị đều hardcode, không có tham số đầu vào.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Đổi chế độ, vẽ hội tụ và hoạt cảnh",
+          "lineRange": [
+            293,
+            354
+          ],
+          "explanation": "`setMfgMode` chỉ đổi cờ `mfgNashOn` và tô lại nút, còn `renderMfgState` quyết định hiển thị số liệu nào và vẽ dư điểm bất định trên thang log. Chỗ dễ đọc sai: chỉ số `nr[7 + 1]` là `t=1, s=1` trong mảng phẳng `(T+1)*S`, tức mật độ tại cổ chai ở bước đầu — cách viết `7+1` cố tình làm rõ phép nhân `t*S`. `drawMfgAnim` chạy bằng `requestAnimationFrame` vô hạn, mỗi khung tăng `tFlow` và chỉ vẽ khi tab 1 đang mở, dùng độ dày nét tỉ lệ với lưu lượng và tô đỏ cổ chai khi vượt 55%.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Khởi động và liên kết chéo",
+          "lineRange": [
+            356,
+            362
+          ],
+          "explanation": "Ba lời gọi cuối khởi động toàn bộ trang: `solveKoopmanLive(0.94)` cho trạng thái hội tụ, `solveMfgBrowser()` giải MFG một lần, và `drawMfgAnim()` bật vòng hoạt cảnh. Thứ tự này quan trọng vì `renderMfgState` đọc `window._mfgData` do `solveMfgBrowser` gán. Dòng cuối là liên kết tới `explained.html` — cầu nối sang trang giải thích song ngữ ở cùng bước tour.",
+          "tourOrder": 9
+        }
+      ]
+    },
+    "docs/explained.html": {
+      "overview": "Trang giải thích khoa học song ngữ Anh–Việt, viết cho người đọc muốn hiểu dự án làm gì và không làm gì. Nó trình bày lý thuyết toán tử Koopman, EDMD trên đa tạp cong, phát hiện bất ổn phổ, và trò chơi trường trung bình Lasry–Lions, kèm bảng số đo được tái lập độc lập bằng NumPy và một mục điểm yếu nói thẳng. Trong bước tour 9, đây là nửa tài liệu của cặp trang: `index.html` cho thao tác trực quan, `explained.html` cho diễn giải và phản biện.",
+      "sections": [
+        {
+          "title": "Head, meta và hệ style",
+          "lineRange": [
+            1,
+            34
+          ],
+          "explanation": "Head khai báo `lang=\"en\"` và một meta description nêu rõ nội dung gồm số đo tái lập độc lập cùng các điểm yếu đã biết — tức định vị trang là giải thích có phản biện, không phải quảng cáo. Bảng biến CSS dùng cùng bộ màu với studio để hai trang trông như một hệ. Các lớp `.plain`, `.warn`, `.formula` chuẩn bị sẵn ba kiểu khối nội dung lặp lại xuyên suốt: giải thích dễ hiểu, cảnh báo trung thực và công thức toán.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Hero, phương pháp kiểm chứng, mục lục",
+          "lineRange": [
+            36,
+            59
+          ],
+          "explanation": "Khối hero tóm tắt mục tiêu dự án bằng cả hai ngôn ngữ và đặt các liên kết repo, DOI Zenodo và studio. Đoạn quan trọng nhất là tuyên bố phương pháp: máy kiểm chứng không có Rust toolchain nên hai engine được tái lập độc lập bằng NumPy từ phương trình trong mã nguồn, với seed 20261227; bản tái lập khớp từng chữ số telemetry nhưng điều đó xác nhận phép tính, không xác nhận cách diễn giải. Đây là ví dụ tốt về việc nêu rõ giới hạn của chính phương pháp kiểm chứng. Mục lục mười một mục được đánh số khớp với các thẻ `<section>` bên dưới.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Mục 1: từ cặp đôi đến quần thể",
+          "lineRange": [
+            61,
+            68
+          ],
+          "explanation": "Mục mở đầu đặt vấn đề bằng ẩn dụ: hai agent trao đổi vector là hội thoại, mười nghìn là giao thông, và giao thông có hai kiểu hỏng riêng — không dự báo được dòng chảy, và tắc nghẽn khi mọi người chọn cùng hành lang. Đoạn này cũng ghi rõ dự án là phần VI của hệ sinh thái neuralese và mọi thứ chạy trên hệ tổng hợp, không có trạng thái latent thật. Bố cục hai cột EN/VI lặp lại ở mọi mục để người đọc đối chiếu song song.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Mục 2: ý tưởng Koopman và EDMD",
+          "lineRange": [
+            70,
+            83
+          ],
+          "explanation": "Mục này định nghĩa toán tử Koopman bằng hợp hàm, nhấn mạnh nó tuyến tính chính xác với mọi `F` nhưng sống trong không gian vô hạn chiều — đó là toàn bộ sự đánh đổi của lý thuyết. Phần thực hành mô tả EDMD: chọn từ điển hữu hạn, tích lũy `G = Σ ΨΨᵀ` và `A = Σ Ψ(h_t)Ψ(h_t+1)ᵀ`, giải `(G + αI)K = A`; đúng như những gì `solveKoopmanLive` làm trong studio. Khối cảnh báo nói rõ chữ vô hạn chiều tả lý thuyết chứ không tả mã, vốn chỉ là cắt cụt 9 chiều.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Mục 3: hệ kiểm tra đa tạp cong",
+          "lineRange": [
+            85,
+            98
+          ],
+          "explanation": "Mục này ghi lại đúng hệ Brunton–Proctor–Kutz được dùng làm fixture, với μ = 0.94, λ = 0.76, γ = 1.85 và từ điển chín đơn thức. Nó nêu hai chi tiết kiểm chứng quan trọng: `x1*x2^2` bị thiếu khỏi tập bậc ba, và baseline probe tuyến tính không có hệ số chặn. Phần tham số huấn luyện ở đây (lưới 10×16 trên `[-1.35, 1.35]²`, 160 cặp, không nhiễu) hơi khác studio trong `index.html` (lưới 10×12, `[-1.3, 1.3]²`), vì trang này mô tả bản Rust còn studio là bản JavaScript rút gọn.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Mục 4: số đo và lý do chính xác",
+          "lineRange": [
+            100,
+            118
+          ],
+          "explanation": "Bảng ba cột so sánh telemetry của repo với bản tái lập NumPy: RMSE 25 bước, hệ số cải thiện, bán kính phổ, mức giảm tắc nghẽn và chi phí xã hội đều khớp. Phần diễn giải giải thích vì sao sai số là `1e-11`: ba observable `{x1, x2, x1²}` tạo thành hệ con đóng chính xác, nên bình phương tối thiểu khôi phục đúng các hàng đó của `K`. Khối cảnh báo chỉ ra từ điển không bất biến Koopman — dư một bước của `x2²`, `x1²x2`, `x2³` lên tới `1e-1` — nhưng benchmark không bao giờ đọc các thành phần này nên khiếm khuyết vô hình trong con số chính.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Mục 5: các stress test bị bỏ sót",
+          "lineRange": [
+            120,
+            129
+          ],
+          "explanation": "Mục này là phản biện mạnh nhất của trang: cho probe tuyến tính thêm hệ số chặn thì RMSE xuống 0.248, và hồi quy đặc trưng bậc hai thông thường đạt `1.4e-14` — tốt hơn cả rollout EDMD. Thêm nhiễu Gauss vào mục tiêu huấn luyện khiến RMSE xấp xỉ chính độ lớn nhiễu, tức sự chính xác tan ngay khi có nhiễu đo. Trên hệ Duffing không được may đo, cùng từ điển cho kết quả tệ hơn probe tuyến tính (0.73×) — kết luận rõ ràng rằng chọn từ điển là toàn bộ ván cờ trong EDMD.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Mục 6: bán kính phổ",
+          "lineRange": [
+            131,
+            140
+          ],
+          "explanation": "Mục này giải thích trực giác: nếu trị riêng lớn nhất của `K` vượt 1 về độ lớn thì có một mẫu hình tự khuếch đại mỗi bước, nên `ρ(K)` là đồng hồ cảnh báo sớm. Repo khớp lại EDMD trên chế độ siêu tới hạn và ước lượng `ρ` bằng 45 bước lặp lũy thừa với ngưỡng hardcode 1.05; bản tái lập dùng phân rã trị riêng chính xác cho `ρ = 1.404928`, đúng bằng μ³. Trang cũng nêu thẳng hai hạn chế: lặp lũy thừa cố định 45 vòng không kiểm tra hội tụ, và phát hiện bất ổn trên hệ được dựng sẵn để bất ổn chỉ là sanity check.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Mục 7: trò chơi trường trung bình",
+          "lineRange": [
+            142,
+            155
+          ],
+          "explanation": "Mục này mô tả cân bằng mean-field như một dự báo giao thông tự nhất quán, rồi viết ra cặp phương trình thực sự được giải: HJB mềm chạy ngược và Fokker–Planck tiến, với β = 7.5 và chân trời T = 4. Đồ thị bảy trạng thái gồm một cổ chai nhanh (chi phí gốc 0.10, tắc nghẽn 6.5ρ) và bốn hành lang vòng, khớp chính xác với `trans` và `rCost` trong `index.html`. Đoạn kết nêu rõ đây không phải PDE: không có không gian liên tục, không có hạng tử khuếch tán, chỉ là phương trình Kolmogorov của chuỗi Markov hữu hạn, và từ vựng PDE đang thổi phồng một đồ thị 7 nút.",
+          "tourOrder": 9
+        },
+        {
+          "title": "Các mục 8–11 và footer",
+          "lineRange": [
+            157,
+            207
+          ],
+          "explanation": "Bốn mục còn lại hoàn tất phần đánh giá: mục 8 nêu số đo tắc nghẽn giảm 86.18% và hai lỗi gắn nhãn (số gọi là exploitability thực chất là dư điểm bất động `‖ρ − B(ρ)‖₁/(T+1)`, và ngưỡng `<1e-7` không đạt vì vòng lặp chạm trần 250 vòng ở `3.25e-7`); mục 9 giải thích vì sao 10.000 agent thực chất là một phân phối mật độ trên 7 trạng thái; mục 10 liệt kê bảy điểm yếu; mục 11 kết luận đây là cài đặt đúng nhưng bị đóng khung quá cỡ. Footer nhắc lại phương pháp kiểm chứng và ghi rõ runtime chưa được đo lại — sự nhất quán giữa tuyên bố và giới hạn là điểm đáng học của tệp này.",
+          "tourOrder": 9
+        }
+      ]
+    },
+    "paper/main_koopman_neuralese.tex": {
+      "overview": "Bản thảo LaTeX hai trang mô tả hai fixture của dự án: một fit EDMD chín observable trên ánh xạ bậc hai được thiết kế, và một mô hình định tuyến rời rạc bảy trạng thái với mật độ quần thể chuẩn hóa. Bài báo ngắn nhưng tự giác về giới hạn — phần kết luận về từ điển và về residual được viết cẩn thận hơn nhiều tài liệu quảng bá. Trong bước tour 10, đây là artifact học thuật mà `CITATION.cff`, `.zenodo.json` và `codemeta.json` cùng mô tả.",
+      "sections": [
+        {
+          "title": "Preamble và tiêu đề",
+          "lineRange": [
+            1,
+            12
+          ],
+          "explanation": "Preamble dùng lớp `article` cỡ 11pt với geometry 1in, `amsmath/amssymb/amsthm` cho toán, `booktabs` cho bảng đẹp và `hyperref` ẩn khung liên kết. Chỉ một môi trường định lý `theorem` được khai báo, cho thấy bài báo không dựa vào bộ định lý nặng. Khối `\\title`/`\\author`/`\\date` ghi tác giả tập thể, URL repo và release `v1.0.0`, tháng 12 năm 2026 — metadata này phải khớp với các tệp citation ở bước tour sau.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Abstract với số liệu cụ thể",
+          "lineRange": [
+            14,
+            19
+          ],
+          "explanation": "Abstract nêu hai fixture và ba con số: RMSE rollout 25 bước khoảng `1.3e-11` so với `0.3911` của probe tuyến tính hai trạng thái, residual mật độ `3.25e-7` sau 250 vòng lặp, và mật độ cổ chai đỉnh thấp hơn baseline 86.18%. Đáng chú ý là abstract ghi đúng `3.25e-7` chứ không làm tròn xuống `<1e-7` — chi tiết mà trang giải thích khen là trung thực. Cụm \"on one held-out initial condition\" giới hạn phạm vi kết luận ngay từ đầu.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Mục Koopman",
+          "lineRange": [
+            21,
+            22
+          ],
+          "explanation": "Mục này định nghĩa toán tử hợp `(Kg)(h) = g(F(h))`, nêu việc fit ma trận EDMD 9×9 có điều chuẩn trên mẫu của ánh xạ bậc hai thiết kế. Câu quan trọng nhất là câu tự giới hạn: từ điển chứa các hạng tử bậc thấp cần để lan truyền tọa độ trạng thái cho ánh xạ này, và rollout báo cáo không phải bảo đảm đóng cho cả chín observable hay cho động lực tùy ý. Đây chính là điều mà mục 4 của `explained.html` kiểm chứng bằng số.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Mục mean-field và cặp phương trình",
+          "lineRange": [
+            24,
+            30
+          ],
+          "explanation": "Mục này viết ra hệ `align` hai phương trình: HJB ngược cho giá trị `u_t` với log-sum-exp có trọng số β, và Fokker–Planck tiến cho mật độ `rho` với chính sách Boltzmann tỉ lệ `exp(-β(c + u))`. Đoạn văn sau đó nêu rõ đại lượng được theo dõi là `‖ρ − B(ρ)‖₁/(T+1)`, và cảnh báo nó là kiểm tra nhất quán mật độ chứ không phải bound hối tiếc theo payoff cá nhân. Câu cuối thừa nhận fixture chạm trần vòng lặp trước ngưỡng dừng `1e-7` — một lời thú nhận hiếm thấy trong bài báo về benchmark.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Hình telemetry",
+          "lineRange": [
+            32,
+            37
+          ],
+          "explanation": "Figure chèn ảnh `../assets/koopman_mfg_telemetry.png` với bề rộng 95% và caption giải thích đó là tổng hợp benchmark tổng hợp, đường cong ở panel trái minh họa đa tạp thiết kế và baseline tuyến tính. Đường dẫn tương đối `../assets/` cho thấy bài báo được biên dịch từ thư mục `paper/` và phụ thuộc vào cây thư mục repo — chính là lý do workflow release phải checkout toàn bộ repo trước khi chạy Tectonic. Ảnh này do script render telemetry ở bước tour 6 sinh ra, nên bài báo phụ thuộc vào một artifact đã commit.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Bảng số liệu và kết thúc",
+          "lineRange": [
+            39,
+            57
+          ],
+          "explanation": "Bảng `tabular` ba cột so sánh baseline với `v1.0.0` trên năm dòng: RMSE rollout, phát hiện bầy đàn siêu tới hạn, mật độ cổ chai, residual mật độ, và bảo toàn khối lượng. Caption ghi rõ điều kiện 0 crate Rust ngoài và runtime 1.99 ms, còn `\\resizebox{\\textwidth}` thu nhỏ bảng cho vừa trang. Một chi tiết đáng học: dòng residual ghi `3.25e-7` chứ không tô đậm như các dòng khác, và dòng bảo toàn khối lượng ghi `0.00e-14` — trung thực về việc đó là kiểm tra sổ sách. Dòng `\\end{document}` khép tệp.",
+          "tourOrder": 10
+        }
+      ]
+    },
+    "CITATION.cff": {
+      "overview": "Tệp Citation File Format (YAML) chuẩn hóa cách trích dẫn phần mềm này, để GitHub và các công cụ quản lý thư mục đọc được metadata mà không cần đoán. Nó chứa tiêu đề, phiên bản 1.0.0, ngày phát hành, giấy phép MIT, URL repo, tác giả, từ khóa và DOI Zenodo. Trong bước tour 10, đây là một trong ba mô tả song song cùng một đối tượng phát hành (cùng `.zenodo.json` và `codemeta.json`), và điểm cần kiểm là chúng có nhất quán với nhau không.",
+      "sections": [
+        {
+          "title": "Phiên bản CFF và thông tin phát hành",
+          "lineRange": [
+            1,
+            8
+          ],
+          "explanation": "`cff-version: 1.2.0` khai báo schema mà các trình đọc sẽ dùng, còn `message` là câu hiển thị khi công cụ trích dẫn tự sinh. Tiêu đề ở đây dài và mang tính quảng bá (\"Infinite-Dimensional ... 10,000-Agent Latent Swarms\"), khác hẳn tiêu đề khiêm tốn hơn trong bài báo LaTeX — một điểm lệch thú vị giữa các artifact. `version`, `date-released` và `license: MIT` là các trường máy đọc, phải khớp với `.zenodo.json` và `codemeta.json` để kho lưu trữ không tạo bản ghi sai.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Tác giả, từ khóa, DOI",
+          "lineRange": [
+            9,
+            18
+          ],
+          "explanation": "Khối `authors` dùng cả `alias` (`song-nguyet`) và `name` (Song Nguyet Research Collective) vì CFF phân biệt định danh tài khoản với tên hiển thị. Năm từ khóa trùng khớp từng chữ với `.zenodo.json` và `codemeta.json`, cho thấy chúng được sinh từ cùng một nguồn chứ không viết tay ba lần. `doi` trỏ tới `10.5281/zenodo.25467773`, cùng DOI xuất hiện trong `explained.html` và footer trang giải thích, nên tính nhất quán kiểm được bằng mắt.",
+          "tourOrder": 10
+        }
+      ]
+    },
+    ".zenodo.json": {
+      "overview": "Metadata để Zenodo tạo bản ghi lưu trữ khi phát hành, theo schema deposit của Zenodo (không phải CodeMeta). Nó mô tả cùng phần mềm với `CITATION.cff` nhưng theo từ vựng của kho lưu trữ: `upload_type`, `publication_date`, `creators`, `related_identifiers`. Trong bước tour 10, tệp này là chỗ dự án tự khai báo trạng thái bằng chứng của mình — một chi tiết đáng chú ý về mặt liêm chính học thuật.",
+      "sections": [
+        {
+          "title": "Định danh, mô tả và giấy phép",
+          "lineRange": [
+            1,
+            7
+          ],
+          "explanation": "`upload_type: software` cho Zenodo biết đây là phần mềm chứ không phải bài báo, và `publication_date`/`version` khớp với `CITATION.cff`. Phần `description` chứa HTML in đậm và một câu tự giới hạn rất rõ: đây là studio mô hình hình thức trên hệ tổng hợp, không phải bằng chứng thực nghiệm rằng neuralese thật có tính chất tương ứng. Câu này chính là điều `explained.html` nhắc lại khi bàn về phạm vi kết quả.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Tác giả và từ khóa",
+          "lineRange": [
+            8,
+            20
+          ],
+          "explanation": "Mảng `creators` dùng tên có dấu \"Song Nguyệt\" kèm affiliation, khác với dạng không dấu ở `CITATION.cff` — chấp nhận được về Unicode nhưng là nguồn lệch nếu công cụ so khớp chuỗi chính xác. Năm từ khóa giống hệt hai tệp metadata còn lại, tạo bộ nhận diện nhất quán cho việc tìm kiếm. Cấu trúc `creators` là mảng object thay vì chuỗi vì schema Zenodo cho phép nhiều tác giả với affiliation riêng.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Liên kết liên quan và ghi chú",
+          "lineRange": [
+            21,
+            34
+          ],
+          "explanation": "`related_identifiers` khai báo hai quan hệ ngữ nghĩa: `isDocumentedBy` trỏ tới `CLAIMS.md` và `isSupplementedBy` trỏ tới `ROADMAP.md`, đều là URL trên repo `song-nguyet.github.io` chứ không phải repo này. Trường `notes` là chỗ đáng đọc nhất: nó ghi trạng thái claim (Formal-model studio, layer VI), nhắc lại hệ tổng hợp, và nêu con số `External independent reproductions: 0 as of 2026-12-16`. Việc công bố công khai số lần tái lập bằng 0 là thực hành hiếm và nên được ghi nhận khi đánh giá dự án.",
+          "tourOrder": 10
+        }
+      ]
+    },
+    "codemeta.json": {
+      "overview": "Mô tả phần mềm theo chuẩn CodeMeta 2.0 (JSON-LD), hướng tới các công cụ và danh mục học thuật đọc metadata phần mềm tự động. Nó là tệp thứ ba trong bộ ba mô tả cùng một phát hành, dùng từ vựng `@type: SoftwareSourceCode` cùng `programmingLanguage`, `codeRepository`, `datePublished`. Trong bước tour 10, so sánh tệp này với `CITATION.cff` và `.zenodo.json` cho thấy cùng một sự thật được biểu diễn theo ba schema khác nhau — và cũng cho thấy những chỗ thiếu nhất quán nhỏ.",
+      "sections": [
+        {
+          "title": "Context, định danh và mô tả",
+          "lineRange": [
+            1,
+            8
+          ],
+          "explanation": "`@context` trỏ tới schema CodeMeta 2.0 và `@type` là `SoftwareSourceCode`, hai trường bắt buộc để trình đọc JSON-LD hiểu tệp. `name` ở đây là slug `koopman-neuralese` thay vì tiêu đề dài như trong CFF/Zenodo — hợp lý vì CodeMeta mô tả mã nguồn chứ không mô tả ấn phẩm. `license` dùng URI SPDX `https://spdx.org/licenses/MIT.html` thay vì chuỗi `MIT`, đúng quy ước của CodeMeta.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Ngôn ngữ, tác giả",
+          "lineRange": [
+            9,
+            22
+          ],
+          "explanation": "`programmingLanguage` khai báo `Rust` và `WebAssembly`, phản ánh đúng hai đường thực thi của dự án nhưng bỏ sót Lean, C và JavaScript — một thiếu sót nhỏ về mặt mô tả. `author` là mảng object `Person` với `affiliation` lồng kiểu `Organization`, theo đúng cấu trúc schema.org. Việc dùng `Person` cho một tập thể nghiên cứu là lựa chọn thực dụng, phổ biến khi tác giả không muốn khai báo từng cá nhân.",
+          "tourOrder": 10
+        },
+        {
+          "title": "Từ khóa, ngày và liên kết",
+          "lineRange": [
+            23,
+            35
+          ],
+          "explanation": "Năm từ khóa lặp lại đúng bộ của hai tệp metadata kia, còn `datePublished: 2026-12-15` khớp `date-released` trong CFF và `publication_date` trong `.zenodo.json`. `relatedLink` chỉ có hai URL là `CLAIMS.md` và `REPRO.md`, trong khi `.zenodo.json` trỏ tới `CLAIMS.md` và `ROADMAP.md` — cùng ý định nhưng khác tệp đích, đúng kiểu lệch metadata xảy ra khi ba tệp được bảo trì riêng. Đây là bài học thực tế: metadata song song cần một bước kiểm tra tính nhất quán tự động.",
+          "tourOrder": 10
+        }
+      ]
+    },
+    ".github/workflows/ci.yml": {
+      "overview": "Pipeline CI duy nhất bảo vệ tính toàn vẹn số học của dự án: nó chạy toàn bộ test Rust ở chế độ release, sinh lại telemetry bằng chính CLI, rồi so sánh với artifact đã commit để chặn drift. Bước so sánh viết bằng Python nhúng trong heredoc, bỏ qua các trường thời gian và dùng dung sai hỗn hợp tương đối/tuyệt đối. Trong bước tour 11, đây là cơ chế khiến các con số trong README, bài báo và trang giải thích buộc phải khớp với mã hiện tại.",
+      "sections": [
+        {
+          "title": "Trigger và thiết lập job",
+          "lineRange": [
+            1,
+            13
+          ],
+          "explanation": "Workflow chạy khi push lên `main` hoặc khi có pull request, với một job duy nhất `verify-koopman-mfg-core` trên `ubuntu-latest`. Hai action được ghim bằng SHA commit đầy đủ kèm comment phiên bản (`actions/checkout` và `dtolnay/rust-toolchain`) thay vì tag — thực hành bảo mật đúng vì tag có thể bị trỏ lại, còn SHA thì không. Không có bước cache nào, nên mỗi lần chạy đều build lại từ đầu với toolchain stable.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Test và sinh telemetry",
+          "lineRange": [
+            14,
+            20
+          ],
+          "explanation": "Bước đầu chạy `cargo test --release`, khớp với hồ sơ release có LTO trong `Cargo.toml` gốc. Bước thứ hai build rồi gọi `./target/release/koopman-cli verify-all ./artifacts`, tức chính CLI ở bước tour 3 tạo ra artifact kiểm tra — một cách tự kiểm trung thực vì test và dữ liệu tham chiếu đến từ cùng một đường thực thi. Lệnh `cat` sau đó in telemetry ra log để người đọc thấy toàn bộ số liệu mà không cần tải artifact về.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Heredoc Python và hằng số dung sai",
+          "lineRange": [
+            21,
+            28
+          ],
+          "explanation": "Toàn bộ logic so sánh nằm trong heredoc `<<'PY'` chạy bằng `python3 -`, tức không cần script riêng trong repo. Dấu nháy đơn quanh `PY` ngăn shell mở rộng biến, và việc thân Python thụt lề trong YAML là hợp lệ vì block scalar của YAML cắt phần thụt chung trước khi shell nhận. `VOLATILE` liệt kê năm khóa thời gian sẽ bị loại bỏ, còn `REL_TOL = 1e-4` và `ABS_TOL = 1e-6` là hai mức dung sai dùng với `math.isclose`.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Chuẩn hóa và so sánh đệ quy",
+          "lineRange": [
+            29,
+            59
+          ],
+          "explanation": "`clean` duyệt đệ quy qua dict và list để loại các khóa trong `VOLATILE`, trả về cấu trúc đã tinh lọc. `diffs` là bộ so sánh đệ quy tự viết, xử lý riêng bốn trường hợp: `bool` phải bằng nhau tuyệt đối (vì `bool` là lớp con của `int` trong Python, nếu không tách sẽ bị so như số), số dùng `math.isclose`, dict so cả tập khóa rồi đệ quy phần giao, list so độ dài rồi đệ quy từng phần tử. Đường dẫn lỗi được ghép bằng `/` và `[i]`, nên log drift chỉ ra đúng vị trí trong JSON lồng nhau — chi tiết làm bước này dễ gỡ lỗi hơn nhiều so với `assertEqual` thô.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Thu thập drift từ git",
+          "lineRange": [
+            60,
+            70
+          ],
+          "explanation": "Vòng lặp duyệt mọi tệp `*.json` dưới `artifacts/` bằng `rglob`, rồi lấy bản đã commit bằng `git show HEAD:<path>` — nghĩa là so sánh với HEAD chứ không với working tree, nên thay đổi chưa commit không thể che giấu drift. Nếu tệp chưa từng được commit, `CalledProcessError` được bắt và chỉ in cảnh báo `untracked artifact` rồi bỏ qua, thay vì làm fail build. Mỗi sai lệch được gom vào danh sách `drift` kèm đường dẫn tệp.",
+          "tourOrder": 11
+        },
+        {
+          "title": "Báo cáo và thoát khỏi build",
+          "lineRange": [
+            71,
+            79
+          ],
+          "explanation": "Nếu có drift, script in tiêu đề cùng tối đa 20 sai lệch đầu tiên cho mỗi tệp, mỗi dòng gồm đường dẫn và giá trị committed/current, rồi `sys.exit(1)` để đánh fail job. Việc cắt ở `ds[:20]` giữ log đọc được khi một thay đổi lan rộng khắp artifact. Nếu không có drift, script in câu xác nhận có nêu rõ các điều kiện bỏ qua và dung sai — đúng nguyên tắc kiểm thử số học: dung sai phải được công bố ngay trong output, không chỉ nằm trong mã.",
+          "tourOrder": 11
+        }
+      ]
+    },
+    ".github/workflows/release_matrix_and_pdf.yml": {
+      "overview": "Workflow GitHub Actions khép lại vòng đời phát hành của Koopman-Neuralese: một job biên dịch bài báo LaTeX bằng Tectonic và đính kèm PDF cùng kernel WASM SIMD, job còn lại dùng ma trận build binary koopman-cli gốc cho Linux x86_64, macOS ARM64 và Windows x86_64. Workflow chạy khi push lên main, khi release được publish/edit hoặc khi kích hoạt thủ công. Đây là tour order 12 trong hành trình đọc dự án, nối lõi Rust/Lean đã qua CI với các artifact phát hành tải được trên nhiều hệ điều hành.",
+      "sections": [
+        {
+          "title": "Trigger và quyền workflow",
+          "lineRange": [
+            1,
+            11
+          ],
+          "explanation": "Khai báo tên workflow và ba nguồn kích hoạt: push lên nhánh `main`, sự kiện `release` (publish hoặc edited), và `workflow_dispatch` để chạy tay. Khối `permissions` cấp `contents: write`, cần thiết vì hai job đều gọi `gh release upload` để ghi asset vào release; nếu thiếu quyền này bước upload sẽ bị GitHub từ chối. Việc chỉ ràng buộc `main` cho push tránh tạo release thử nghiệm từ nhánh phụ.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Biên dịch bài báo với Tectonic",
+          "lineRange": [
+            13,
+            28
+          ],
+          "explanation": "Job `build-paper-pdf` chạy trên `ubuntu-latest`: checkout mã nguồn, cài Tectonic qua action `wtfjoke/setup-tectonic`, rồi vào thư mục `paper` biên dịch `main_koopman_neuralese.tex` và sao chép PDF kết quả ra tên phát hành `Koopman_MFG_Neuralese_Paper_v1.0.pdf` ở gốc. Bước `upload-artifact` lưu cả PDF lẫn `docs/koopman_kernels.wasm` vào artifact `koopman-neuralese-paper-pdf`, cho phép tải về từ mọi lần chạy push dù không phải release. Các action được ghim theo SHA commit kèm chú thích phiên bản để bảo đảm tái lập.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Đính kèm PDF và WASM vào Release",
+          "lineRange": [
+            29,
+            36
+          ],
+          "explanation": "Bước này chỉ chạy khi sự kiện là `release`, nhờ điều kiện `if: github.event_name == 'release'`. Nó lấy tag từ `github.event.release.tag_name`, kiểm tra tag không rỗng bằng cú pháp `${RELEASE_TAG:?...}` (thoát ngay nếu thiếu), rồi dùng `gh release upload ... --clobber` để đẩy hoặc ghi đè PDF và kernel WASM lên release hiện có. Dùng `--clobber` khiến việc sửa release (event `edited`) có thể cập nhật asset thay vì lỗi trùng tên.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Ma trận build đa nền tảng",
+          "lineRange": [
+            38,
+            51
+          ],
+          "explanation": "Job `build-native-binaries` khai báo `strategy` với `fail-fast: false` để một nền tảng lỗi không hủy các nền tảng còn lại, và ma trận `include` gồm ba tổ hợp: Linux x86_64 (`x86_64-unknown-linux-gnu`), macOS ARM64 (`aarch64-apple-darwin`) và Windows x86_64 (`x86_64-pc-windows-msvc`). Mỗi mục gắn `os` (runner), `target` (triple Rust) và `asset` (tên tệp phát hành), sau đó `runs-on: ${{ matrix.os }}` chọn runner tương ứng. Cách này giữ một định nghĩa duy nhất cho cả ba bản build và đặt tên asset rõ ràng theo hệ điều hành/kiến trúc.",
+          "tourOrder": 12
+        },
+        {
+          "title": "Build binary và upload release",
+          "lineRange": [
+            52,
+            79
+          ],
+          "explanation": "Các bước của job ma trận: checkout, cài toolchain Rust stable kèm target tương ứng, rồi chạy `cargo build --release --target ...`. Vì crate lõi không phụ thuộc crate ngoài, binary được gọi là zero-dependency; đoạn shell tự nhánh theo `windows-latest` để chọn `koopman-cli.exe` hay `koopman-cli` rồi chép sang tên `asset` đã khai báo. Mỗi binary được lưu thành artifact `bin-<asset>` để kiểm tra, và khi là sự kiện release thì upload lên release bằng `gh release upload --clobber` với cùng kiểm tra `RELEASE_TAG`. Bước này hoàn tất việc phân phối binary chạy được trên nhiều hệ điều hành song song với PDF bài báo.",
+          "tourOrder": 12
+        }
+      ]
+    },
+    "lean/lake-manifest.json": {
+      "overview": "Manifest Lake phiên bản 1.3.0 ghi nhận cấu hình thư mục gói và danh sách `packages` rỗng, xác nhận bản chứng minh Lean không phụ thuộc gói ngoài nào ngoài thư viện chuẩn.",
+      "sections": []
+    }
+  }
+}
